@@ -143,10 +143,11 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <a
+                  id="download-cta"
                   href={GITHUB_URL}
                   target="_blank"
                   rel="noreferrer"
-                  className="xo-pressable inline-flex cursor-pointer items-center gap-2.5 rounded-xl bg-[var(--xo-accent)] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_2px_10px_rgba(19,93,88,0.24)] transition-all hover:bg-[var(--xo-accent-bright)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--xo-accent)] focus-visible:ring-offset-2 dark:text-[#0d0f11] dark:shadow-[0_2px_14px_rgba(45,212,191,0.2)]"
+                  className="xo-pressable inline-flex scroll-mt-24 cursor-pointer items-center gap-2.5 rounded-xl bg-[var(--xo-accent)] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_2px_10px_rgba(19,93,88,0.24)] transition-all hover:bg-[var(--xo-accent-bright)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--xo-accent)] focus-visible:ring-offset-2 dark:text-[#0d0f11] dark:shadow-[0_2px_14px_rgba(45,212,191,0.2)]"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
                   <span>Download Free on GitHub</span>
@@ -252,12 +253,13 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
 
                 {/* Floating Pill HUD preview */}
                 <div className="mt-6 flex flex-col items-center gap-2.5">
-                  <motion.div
+                  <motion.a
+                    href="#download-cta"
                     initial={shouldReduceMotion ? false : { opacity: 0, y: 10, scale: 0.96 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{ duration: 0.38, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                    aria-label="XoProse floating pill HUD preview"
-                    className="inline-flex items-center gap-5 rounded-full border border-white/12 bg-[#111417] px-3.5 py-2.5 shadow-[0_14px_34px_rgba(17,20,23,0.34)]"
+                    aria-label="XoProse floating mic bar, jump to Download Free on GitHub"
+                    className="xo-pressable inline-flex cursor-pointer items-center gap-5 rounded-full border border-white/12 bg-[#111417] px-3.5 py-2.5 shadow-[0_14px_34px_rgba(17,20,23,0.34)] transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--xo-accent)] focus-visible:ring-offset-2"
                   >
                     <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-zinc-400">
                       <X className="h-4 w-4" aria-hidden="true" />
@@ -265,38 +267,24 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
 
                     <div className="flex h-8 items-center gap-1.5" aria-hidden="true">
                       {[
-                        { h: 24, keys: [0.45, 0.95, 0.55, 0.85, 0.45], dur: 1.15 },
-                        { h: 28, keys: [0.65, 0.35, 1.0, 0.5, 0.65], dur: 1.3 },
-                        { h: 32, keys: [0.85, 0.45, 0.9, 0.4, 0.85], dur: 1.05 },
-                        { h: 28, keys: [0.5, 1.0, 0.4, 0.8, 0.5], dur: 1.25 },
-                        { h: 32, keys: [1.0, 0.5, 0.95, 0.6, 1.0], dur: 1.1 },
-                        { h: 30, keys: [0.7, 0.35, 0.95, 0.45, 0.7], dur: 1.35 },
-                        { h: 26, keys: [0.5, 0.9, 0.45, 0.95, 0.5], dur: 1.2 },
-                        { h: 30, keys: [0.8, 0.4, 0.95, 0.55, 0.8], dur: 1.12 },
-                        { h: 24, keys: [0.45, 0.85, 0.5, 0.75, 0.45], dur: 1.28 },
+                        { h: 20, dur: '1.05s', delay: '0s' },
+                        { h: 26, dur: '1.25s', delay: '0.12s' },
+                        { h: 32, dur: '0.98s', delay: '0.24s' },
+                        { h: 24, dur: '1.18s', delay: '0.08s' },
+                        { h: 32, dur: '1.08s', delay: '0.32s' },
+                        { h: 28, dur: '1.3s', delay: '0.16s' },
+                        { h: 22, dur: '1.12s', delay: '0.28s' },
+                        { h: 28, dur: '1.02s', delay: '0.06s' },
+                        { h: 18, dur: '1.22s', delay: '0.2s' },
                       ].map((bar, idx) => (
-                        <motion.span
+                        <span
                           key={idx}
-                          className="w-[3px] origin-center rounded-full bg-white/90"
-                          style={{ height: `${bar.h}px` }}
-                          animate={
-                            shouldReduceMotion
-                              ? undefined
-                              : {
-                                  scaleY: bar.keys,
-                                  opacity: [0.75, 1, 0.8, 0.95, 0.75],
-                                }
-                          }
-                          transition={
-                            shouldReduceMotion
-                              ? undefined
-                              : {
-                                  duration: bar.dur,
-                                  delay: idx * 0.08,
-                                  repeat: Infinity,
-                                  ease: 'easeInOut',
-                                }
-                          }
+                          className="xo-mic-bar w-[3px] rounded-full bg-white/90"
+                          style={{
+                            height: `${bar.h}px`,
+                            animationDuration: bar.dur,
+                            animationDelay: bar.delay,
+                          }}
                         />
                       ))}
                     </div>
@@ -304,7 +292,7 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
                     <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#111417]">
                       <Check className="h-4 w-4 stroke-[2.5]" aria-hidden="true" />
                     </span>
-                  </motion.div>
+                  </motion.a>
                   <span className="font-mono text-[11px] text-[var(--xo-ink-muted)]">
                     Floating mic bar · stays out of your cursor&apos;s way
                   </span>

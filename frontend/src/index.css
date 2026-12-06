@@ -209,6 +209,31 @@ h2 {
   animation: xo-shimmer 1.1s ease-in-out infinite;
 }
 
+@keyframes xo-mic-wave {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scaleY(0.42);
+  }
+  30% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  65% {
+    opacity: 0.85;
+    transform: scaleY(0.58);
+  }
+}
+
+.xo-mic-bar {
+  display: block;
+  transform-origin: center;
+  will-change: transform, opacity;
+  animation-name: xo-mic-wave;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
 .xo-pressable {
   transition:
     transform 160ms var(--xo-ease-out-expo),
@@ -241,7 +266,8 @@ h2 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .xo-bar-shimmer {
+  .xo-bar-shimmer,
+  .xo-mic-bar {
     animation: none;
     opacity: 0.75;
     transform: none;
