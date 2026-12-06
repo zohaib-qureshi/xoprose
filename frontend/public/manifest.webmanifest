@@ -1,0 +1,57 @@
+{
+  "id": "/mobile",
+  "name": "XoProse — Voice Agent & Remote Mic",
+  "short_name": "XoProse",
+  "description": "Unlimited local & BYOK multilingual voice agent with British English + Urdu (اردو) support and LAN Desktop Remote Mic.",
+  "lang": "en-GB",
+  "dir": "auto",
+  "start_url": "/mobile",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f1113",
+  "theme_color": "#0f766e",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Phone Remote Mic",
+      "short_name": "Remote Mic",
+      "description": "Open XoProse Record Orb to dictate on your phone or paste live to PC",
+      "url": "/mobile",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Desktop Dashboard",
+      "short_name": "Dashboard",
+      "description": "Open XoProse Home & Insights Dashboard",
+      "url": "/",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

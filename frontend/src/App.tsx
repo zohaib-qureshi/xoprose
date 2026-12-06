@@ -1,0 +1,202 @@
+﻿import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
+import { motion } from 'motion/react';
+import { Sidebar } from './components/Sidebar';
+import { TopBar } from './components/TopBar';
+import { useDaemonSocket } from './hooks/useDaemonSocket';
+import { useRoute } from './hooks/useRoute';
+import { useTheme } from './hooks/useTheme';
+import { api } from './lib/api';
+import { getRouteById } from './pages/routes';
+import type { HealthResponse, HistoryEntry } from './types/api';
+
+const HistoryPage = lazy(() => import('./pages/HistoryPage').then((m) => ({ default: m.HistoryPage })));
+const HomeInsightsPage = lazy(() => import('./pages/HomeInsightsPage').then((m) => ({ default: m.HomeInsightsPage })));
+const LibraryMigrationPage = lazy(() => import('./pages/LibraryMigrationPage').then((m) => ({ default: m.LibraryMigrationPage })));
+const MobileCompanionPage = lazy(() => import('./pages/MobileCompanionPage').then((m) => ({ default: m.MobileCompanionPage })));
+const SettingsPage = lazy(() => import('./pages/SettingsPage').then((m) => ({ default: m.SettingsPage })));
+const StylesPrivacyPage = lazy(() => import('./pages/StylesPrivacyPage').then((m) => ({ default: m.StylesPrivacyPage })));
+
+const SIDEBAR_COLLAPSED_KEY = 'xoprose.sidebar.collapsed';
+
+function readSidebarCollapsed(): boolean {
+  try {
+    return window.localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+export default function App() {
+  const { page, navigate } = useRoute();
+  const { theme, isDark, setTheme, toggleTheme, applyExternalTheme } = useTheme();
+  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(readSidebarCollapsed);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
+  const [health, setHealth] = useState<HealthResponse | null>(null);
+  const [syncRevision, setSyncRevision] = useState<number>(0);
+  const [lastCompletedEntry, setLastCompletedEntry] = useState<HistoryEntry | null>(null);
+
+  const fetchHealth = useCallback(() => {
+    void api
+      .getHealth()
+      .then((data) => setHealth(data))
+      .catch(() => {
+        // Keep last known health snapshot if backend temporarily restarts
+      });
+  }, []);
+
+  useEffect(() => {
+    fetchHealth();
+    void api
+      .getSettings()
+      .then((s) => {
+        if (typeof s.ui_zoom === 'number' && s.ui_zoom >= 75 && s.ui_zoom <= 150) {
+          document.documentElement.style.zoom = `${s.ui_zoom}%`;
+        }
+      })
+      .catch(() => {
+        // ignore
+      });
+  }, [fetchHealth]);
+
+  const {
+    connectionState,
+    daemon,
+    startDictation,
+    stopDictation,
+    cancelDictation,
+    reconnect,
+  } = useDaemonSocket({
+    onStatusSnapshot: (status) => {
+      if (typeof status.theme === 'string') {
+        applyExternalTheme(status.theme, { onlyIfUntouched: true });
+      }
+      setSyncRevision((r) => r + 1);
+      fetchHealth();
+    },
+    onSettingsUpdated: (settings, updatedKeys) => {
+      if (updatedKeys.includes('theme') && typeof settings.theme === 'string') {
+        applyExternalTheme(settings.theme);
+      }
+      if (updatedKeys.includes('ui_zoom') && typeof settings.ui_zoom === 'number') {
+        document.documentElement.style.zoom = `${settings.ui_zoom}%`;
+      }
+      setSyncRevision((r) => r + 1);
+      fetchHealth();
+    },
+    onDataChanged: () => {
+      setSyncRevision((r) => r + 1);
+      fetchHealth();
+    },
+    onDictationCompleted: (entry) => {
+      setLastCompletedEntry(entry);
+      setSyncRevision((r) => r + 1);
+      fetchHealth();
+    },
+  });
+
+  const handleToggleSidebar = useCallback(() => {
+    setSidebarCollapsed((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem(SIDEBAR_COLLAPSED_KEY, String(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  }, []);
+
+  const activeRoute = getRouteById(page);
+
+  return (
+    <div className="flex h-screen w-full overflow-hidden bg-[var(--xo-canvas)] text-[var(--xo-ink)]">
+      <Sidebar
+        activePage={page}
+        onNavigate={navigate}
+        collapsed={sidebarCollapsed}
+        onToggleCollapse={handleToggleSidebar}
+        mobileOpen={mobileMenuOpen}
+        onCloseMobile={() => setMobileMenuOpen(false)}
+        daemon={daemon}
+        connectionState={connectionState}
+      />
+
+      <div className="flex min-w-0 flex-1 flex-col overflow-hidden md:pr-2.5 md:pb-2.5">
+        <TopBar
+          route={activeRoute}
+          daemon={daemon}
+          connectionState={connectionState}
+          isDark={isDark}
+          onToggleTheme={toggleTheme}
+          onOpenMobileMenu={() => setMobileMenuOpen(true)}
+          onStartDictation={() => void startDictation()}
+          onStopDictation={() => void stopDictation()}
+          onCancelDictation={() => void cancelDictation()}
+          onReconnect={reconnect}
+        />
+
+        <main className="xo-canvas-pattern flex-1 overflow-y-auto bg-[var(--xo-surface)] px-5 py-7 shadow-[var(--xo-shadow-sheet)] ring-1 ring-[var(--xo-border-subtle)] sm:px-9 sm:py-9 md:rounded-2xl">
+          <Suspense fallback={<div className="text-sm text-[var(--xo-ink-muted,inherit)]" role="status">Loading…</div>}>
+          <motion.div
+            key={page}
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+          >
+          {page === 'home' || page === 'insights' ? (
+            <HomeInsightsPage
+              view={page === 'insights' ? 'insights' : 'home'}
+              onNavigate={navigate}
+              daemon={daemon}
+              connectionState={connectionState}
+              syncRevision={syncRevision}
+              lastCompletedEntry={lastCompletedEntry}
+              onStartDictation={() => void startDictation()}
+              onStopDictation={() => void stopDictation()}
+              onCancelDictation={() => void cancelDictation()}
+            />
+          ) : page === 'history' ? (
+            <HistoryPage
+              daemon={daemon}
+              connectionState={connectionState}
+              syncRevision={syncRevision}
+              lastCompletedEntry={lastCompletedEntry}
+            />
+          ) : page === 'styles' ? (
+            <StylesPrivacyPage
+              daemon={daemon}
+              connectionState={connectionState}
+              syncRevision={syncRevision}
+            />
+          ) : page === 'library' ? (
+            <LibraryMigrationPage
+              daemon={daemon}
+              connectionState={connectionState}
+              syncRevision={syncRevision}
+            />
+          ) : page === 'settings' ? (
+            <SettingsPage
+              daemon={daemon}
+              connectionState={connectionState}
+              health={health}
+              syncRevision={syncRevision}
+              theme={theme}
+              onSetTheme={setTheme}
+              onNavigate={navigate}
+            />
+          ) : (
+            <MobileCompanionPage
+              daemon={daemon}
+              connectionState={connectionState}
+              health={health}
+              syncRevision={syncRevision}
+              lastCompletedEntry={lastCompletedEntry}
+            />
+          )}
+          </motion.div>
+          </Suspense>
+        </main>
+      </div>
+    </div>
+  );
+}

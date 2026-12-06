@@ -1,0 +1,31 @@
+XoProse
+Copyright 2026 Zohaib Qureshi
+
+This product includes software developed by Zohaib Qureshi (https://xoprose.co.uk).
+
+Trade Mark & Personal Name Notice (Apache License 2.0, Section 6)
+-----------------------------------------------------------------
+The Apache License 2.0 grants rights to use, modify, and distribute the
+source code of this repository, but it does NOT grant permission to use the
+"XoProse" name, emblem, or the author's personal name to endorse, promote, or
+brand modified forks or binary distributions without prior written permission,
+beyond reasonable attribution of origin.
+
+Third-Party Open-Source Runtime Dependencies
+--------------------------------------------
+XoProse installs third-party packages dynamically via standard package managers
+(`pip` and `npm`), which remain governed by their respective licences:
+- PySide6-Essentials (Qt for Python): Licensed under the GNU Lesser General
+  Public License v3.0 (LGPLv3). If you package and distribute pre-compiled
+  binaries (such as `.exe` installers) containing Qt libraries, you are
+  responsible for complying with LGPLv3 dynamic-linking and notice obligations.
+- faster-whisper, FastAPI, Uvicorn, React, Vite, Tailwind CSS, Lucide Icons:
+  Licensed under the MIT License / BSD-style permissive licences.
+
+Third-Party Trademarks & Data Portability
+-----------------------------------------
+"Wispr Flow", "Microsoft Windows", "Groq", "Gemini", and "OpenAI" are
+trademarks or registered trademarks of their respective owners. XoProse is an
+independent open-source project and is not affiliated with, sponsored by, or
+endorsed by any of these entities. References to local SQLite import paths
+exist solely to support read-only user data portability.

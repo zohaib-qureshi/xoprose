@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+websockets
+httpx
+python-multipart
+sounddevice
+numpy
+faster-whisper
+PySide6-Essentials
+pywin32
+psutil
+pycaw
+Pillow
+qrcode
+pytest
