@@ -887,7 +887,7 @@ export function HomeInsightsPage({
       {/* Calm Editorial Header & Quick Dictation CTA */}
       <header className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
         <div className="space-y-1">
-          <h1 className="font-serif text-[28px] leading-[1.15] font-medium tracking-[-0.02em] text-[var(--xo-ink)] sm:text-[32px]">
+          <h1 className="xo-page-h1">
             {activeTab === 'insights' ? 'Insights' : `${greeting}. Ready to flow?`}
           </h1>
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--xo-ink-muted)]">
@@ -1281,7 +1281,7 @@ export function HomeInsightsPage({
       ) : null}
 
       {/* ================================================================= */}
-      {/* INSIGHTS VIEW — SUB-TAB 1: YOUR USAGE                             */}
+      {/* INSIGHTS VIEW - SUB-TAB 1: YOUR USAGE                             */}
       {/* ================================================================= */}
       {activeTab === 'insights' && insightsSubTab === 'usage' ? (
         <div
@@ -1635,7 +1635,7 @@ export function HomeInsightsPage({
       ) : null}
 
       {/* ================================================================= */}
-      {/* INSIGHTS VIEW — SUB-TAB 2: YOUR VOICE                             */}
+      {/* INSIGHTS VIEW - SUB-TAB 2: YOUR VOICE                             */}
       {/* ================================================================= */}
       {activeTab === 'insights' && insightsSubTab === 'voice' ? (
         <div
@@ -1902,7 +1902,7 @@ export function HomeInsightsPage({
       ) : null}
 
       {/* ================================================================= */}
-      {/* INSIGHTS VIEW — SUB-TAB 3: WEEKLY SPEAKING DIGEST                 */}
+      {/* INSIGHTS VIEW - SUB-TAB 3: WEEKLY SPEAKING DIGEST                 */}
       {/* ================================================================= */}
       {activeTab === 'insights' && insightsSubTab === 'digest' ? (
         <div
@@ -1939,7 +1939,7 @@ export function HomeInsightsPage({
 
           {!digest || !digest.has_data ? (
             <div className="rounded-2xl border border-[var(--xo-border)] bg-[var(--xo-surface)] p-6 text-sm text-[var(--xo-ink-muted)]">
-              Dictate a few times this week to unlock your Weekly Speaking Digest.
+              Dictate a few times this week to generate your Weekly Speaking Digest.
             </div>
           ) : (
             <>

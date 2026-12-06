@@ -380,7 +380,7 @@ export function cleanTranscriptClientSide(
     if (passFixes === 0) break;
   }
 
-  // 3. Mid-sentence self-corrections ("at 3—actually make it 4:30" -> "at 4:30")
+  // 3. Mid-sentence self-corrections ("at 3, actually make it 4:30" -> "at 4:30")
   out = out.replace(
     /[^.!?\n]*?(?:[—–-]|,\s*|\s+)(?:scratch\s+that|never\s+mind|ignore\s+that)\s*[:,]?\s+/gi,
     () => {

@@ -423,7 +423,7 @@ export function HistoryPage({
             )}
           </div>
 
-          <h1 className="font-serif text-[28px] leading-[1.15] font-medium tracking-[-0.02em] text-[var(--xo-ink)] sm:text-[32px]">
+          <h1 className="xo-page-h1">
             History
           </h1>
 

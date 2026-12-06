@@ -10,6 +10,9 @@
 
 :root {
   color-scheme: light;
+  --text-body: 16.5px;
+  --text-prose: 17.5px;
+  --text-body-sm: 14px;
   --xo-canvas: #f8f6f1;
   --xo-surface: #ffffff;
   --xo-surface-subtle: #f3f0e8;
@@ -30,6 +33,12 @@
   --xo-canvas-logo-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none'%3E%3Cg opacity='0.022' transform='rotate(-8 60 60)'%3E%3Cpath d='M31 35 C42 26, 61 31, 69 49 C76 66, 85 77, 92 84' stroke='%23135d58' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M25 83 C36 93, 52 84, 60 61 C68 38, 84 27, 95 37' stroke='%23135d58' stroke-width='6' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
   --xo-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --xo-ease-spring: cubic-bezier(0.22, 1.28, 0.36, 1);
+}
+
+@media (min-width: 640px) {
+  :root {
+    --text-body: 16px;
+  }
 }
 
 html.dark {
@@ -67,6 +76,8 @@ body,
 
 body {
   font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.58;
   font-kerning: normal;
   background-color: var(--xo-canvas);
   color: var(--xo-ink);
@@ -79,6 +90,84 @@ body {
 h1,
 h2 {
   text-wrap: balance;
+}
+
+/* Settlement-derived editorial typography scale */
+.xo-h1 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(32px, 3.6vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--xo-ink);
+  margin: 0;
+}
+
+.xo-page-h1 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(26px, 2.4vw, 32px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--xo-ink);
+  margin: 0;
+}
+
+.xo-h2 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(26px, 2.8vw, 36px);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--xo-ink);
+  margin: 0;
+}
+
+.xo-section-h2 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(26px, 2.5vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--xo-ink);
+  margin: 0;
+}
+
+.xo-h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+  color: var(--xo-ink);
+  margin: 0;
+}
+
+.xo-eyebrow {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--xo-ink-muted);
+}
+
+.xo-lead {
+  font-size: clamp(16.5px, 1.2vw + 12px, 18px);
+  line-height: 1.55;
+  color: var(--xo-ink-secondary);
+}
+
+.xo-body {
+  font-size: var(--text-body);
+  line-height: 1.58;
+  color: var(--xo-ink-secondary);
+}
+
+.xo-prose {
+  font-size: var(--text-prose);
+  line-height: 1.68;
+  color: var(--xo-ink-secondary);
 }
 
 .xo-tabular {

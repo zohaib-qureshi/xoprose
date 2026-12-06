@@ -888,7 +888,7 @@ export function MobileCompanionPage({
               audioLevels={orbLevels}
             />
             <div>
-              <h1 className="font-serif text-[28px] leading-[1.15] font-medium tracking-[-0.02em] text-[var(--xo-ink)] sm:text-[32px]">
+              <h1 className="xo-page-h1">
                 Phone Companion
               </h1>
             </div>
@@ -1327,7 +1327,7 @@ export function MobileCompanionPage({
                   dir="auto"
                   value={quickText}
                   onChange={(e) => setQuickText(e.target.value)}
-                  placeholder="e.g. um let's organize the colour palette · یا اردو میں لکھیں"
+                  placeholder="e.g. um let's organise the colour palette · یا اردو میں لکھیں"
                   className="min-w-0 flex-1 rounded-xl border border-[var(--xo-border)] bg-[var(--xo-surface-subtle)] px-3.5 py-2.5 text-sm text-[var(--xo-ink)] placeholder:text-[var(--xo-ink-muted)]/70 focus:border-teal-600 focus:outline-none"
                 />
                 <button

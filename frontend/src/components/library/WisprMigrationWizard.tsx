@@ -323,7 +323,7 @@ export function WisprMigrationWizard({
             without touching original Wispr Flow files, or bootstrap from writing samples.
           </p>
           <p className="text-xs text-[var(--xo-ink-muted)]/80">
-            Data portability utility only — XoProse is an independent open-source project and is not
+            Data portability utility only. XoProse is an independent open-source project and is not
             affiliated with or endorsed by Wispr Flow.
           </p>
         </div>

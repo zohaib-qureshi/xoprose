@@ -378,7 +378,7 @@ export function SettingsPage({
               </span>
             )}
           </div>
-          <h1 className="mt-2.5 font-serif text-[28px] leading-[1.15] font-medium tracking-[-0.02em] text-[var(--xo-ink)] sm:text-[32px]">
+          <h1 className="xo-page-h1 mt-2.5">
             Settings
           </h1>
           <p className="mt-1 text-sm text-[var(--xo-ink-muted)]">
