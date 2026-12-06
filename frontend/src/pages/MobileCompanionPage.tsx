@@ -111,8 +111,8 @@ const PAIRED_API_URL_KEY = 'xoprose.mobile.pairedApiUrl';
 const DESKTOP_ACTION_KEY = 'xoprose.mobile.desktopAction';
 
 const LANGUAGE_CHOICES: Array<{ id: MobileLanguageMode; label: string; badge: string }> = [
-  { id: 'multilingual', label: 'EN-GB + اردو', badge: 'Auto' },
-  { id: 'en-GB', label: 'British English', badge: 'UK' },
+  { id: 'multilingual', label: 'Multilingual', badge: 'Auto' },
+  { id: 'en-GB', label: 'English', badge: 'EN' },
   { id: 'ur', label: 'Urdu', badge: 'اردو' },
 ];
 
@@ -857,7 +857,7 @@ export function MobileCompanionPage({
 
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--xo-border)] bg-[var(--xo-surface)] px-2.5 py-1 text-xs text-[var(--xo-ink-muted)]">
               <Globe className="h-3.5 w-3.5 text-teal-700 dark:text-teal-400" />
-              <span>English (British) + اردو</span>
+              <span>English &amp; Multilingual</span>
             </span>
 
             {initialQuery.pairToken && (
@@ -1222,7 +1222,7 @@ export function MobileCompanionPage({
                   </div>
 
                   <p className="mt-3 text-sm font-medium text-stone-100">
-                    Tap Orb to Speak ({languageMode === 'multilingual' ? 'EN-GB + اردو' : languageMode})
+                    Tap Orb to Speak ({languageMode === 'multilingual' ? 'Multilingual' : languageMode})
                   </p>
                   <p className="mt-1 max-w-sm text-xs text-stone-400">
                     {companionMode === 'paired'

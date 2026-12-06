@@ -1,16 +1,16 @@
 # XoProse
 
-**Raw speech goes in; finished British prose comes out.**  
+**Raw speech goes in; finished prose comes out.**  
 Website: [xoprose.co.uk](https://xoprose.co.uk)
 
-**XoProse** is a local-first, zero-telemetry Windows & Mobile voice-to-prose engine featuring **English (British)** + **Urdu (`اردو`)** multilingual dictation, automatic filler and mid-sentence self-correction cleanup, 1-hotkey transforms, a non-focus-stealing **Floating Pill HUD**, and a **Warm Editorial Light / Dark** dashboard backed by local SQLite (`backend/data/xoprose.db`).
+**XoProse** is a local-first, zero-telemetry Windows & Mobile voice-to-prose engine featuring **English** and **multilingual** dictation (including Urdu and 90+ Whisper languages), automatic filler and mid-sentence self-correction cleanup, 1-hotkey transforms, a non-focus-stealing **Floating Pill HUD**, and a **Warm Editorial Light / Dark** dashboard backed by local SQLite (`backend/data/xoprose.db`).
 
 ---
 
 ## Key Capabilities
 
 - **Unlimited Hybrid Engine:** Run 100% offline with local `faster-whisper` (`int8` CPU) or pair with your own BYOK keys (**Groq**, **Grok**, **Gemini**, **OpenAI**) with automatic offline fallback and zero artificial word caps.
-- **Finished Prose, Not Raw Transcripts:** Strips spoken fillers (`um`, `uh`, `er`, `like`, `you know`), resolves mid-sentence self-corrections (*"meet at 3—actually make it 4:30"* → *"meet at 4:30"*), formats spoken lists/paragraphs, and preserves **British English** spelling or **Urdu** script naturally.
+- **Finished Prose, Not Raw Transcripts:** Strips spoken fillers (`um`, `uh`, `er`, `like`, `you know`), resolves mid-sentence self-corrections (*"meet at 3—actually make it 4:30"* → *"meet at 4:30"*), formats spoken lists/paragraphs, and preserves your chosen **English** and **multilingual** phrasing naturally.
 - **6-Layer Situational Context & Privacy Blocklist:** Detects the active Windows app in `<5ms` to apply per-category Style Modes (*Coding / AI Prompts*, *Email*, *Work messages*, *Personal messages*) while automatically forcing **100% Local-Only Mode** inside password managers and private browser windows.
 - **4-Way Intent Router:** Seamlessly handles *Dictation*, *Select-and-Speak Inline Editing* of highlighted text, *`<5ms` Voice Snippets*, and *Quick Ask* HUD cards.
 - **Cross-Device Mobile PWA:** Scan a LAN QR code to turn your phone into a live **Desktop Remote Mic** over Wi-Fi, or deploy `frontend/dist` statically for standalone 4G/5G BYOK dictation.

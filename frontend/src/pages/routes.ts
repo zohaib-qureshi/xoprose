@@ -146,7 +146,7 @@ export const ROUTES: RouteDefinition[] = [
     apiEndpoints: ['GET /api/pairing', 'POST /api/audio/transcribe', 'WS /ws'],
     upcomingItems: [
       'Instant LAN QR code pairing with zero cloud transcript storage',
-      'Thumb-friendly mobile record orb with British English + Urdu support',
+      'Thumb-friendly mobile record orb with English & multilingual support',
       'Remote Mic handoff to desktop clipboard/cursor + Standalone BYOK mode',
     ],
   },
@@ -159,7 +159,7 @@ export const ROUTES: RouteDefinition[] = [
     phaseLabel: 'Phase 9 · Dashboard Page 5',
     title: 'Settings',
     description:
-      'Control hotkeys (Ctrl + Win), microphones, British English + Urdu languages, Hybrid/Local engines, BYOK keys, and privacy switches.',
+      'Control hotkeys (Ctrl + Win), microphones, languages, Hybrid/Local engines, BYOK keys, and privacy switches.',
     icon: NavSettingsIcon,
     apiEndpoints: ['GET/PATCH /api/settings', 'GET /api/audio/devices'],
     tableKey: 'settings',

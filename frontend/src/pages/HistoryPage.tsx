@@ -430,11 +430,8 @@ export function HistoryPage({
           <p className="max-w-[65ch] text-sm leading-[1.55] text-[var(--xo-ink-muted)]">
             Search transcripts, inspect raw vs. cleaned diffs, re-run{' '}
             <span className="font-medium text-[var(--xo-ink)]">Polish</span> or{' '}
-            <span className="font-medium text-[var(--xo-ink)]">Prompt Engineer</span>, and add British English or{' '}
-            <span className="font-medium text-[var(--xo-ink)]" dir="rtl">
-              اردو
-            </span>{' '}
-            terms to your dictionary.
+            <span className="font-medium text-[var(--xo-ink)]">Prompt Engineer</span>, and add
+            custom terms to your dictionary.
           </p>
         </div>
 
@@ -690,7 +687,7 @@ export function HistoryPage({
           <p className="mt-1.5 max-w-md text-sm text-[var(--xo-ink-muted)]">
             {hasActiveFilters
               ? 'Try clearing your search query or resetting the category, app, and device filters.'
-              : 'Press Start Dictation or hold Ctrl + Win anywhere on Windows to record your first British English or Urdu transcript.'}
+              : 'Press Start Dictation or hold Ctrl + Win anywhere on Windows to record your first transcript.'}
           </p>
           {hasActiveFilters && (
             <button

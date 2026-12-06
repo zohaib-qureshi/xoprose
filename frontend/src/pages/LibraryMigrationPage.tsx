@@ -284,10 +284,8 @@ export function LibraryMigrationPage({
 
           <p className="max-w-2xl text-sm leading-relaxed text-[var(--xo-ink-muted)]">
             Teach XoProse your{' '}
-            <span className="font-medium text-[var(--xo-ink)]">British English</span> and{' '}
-            <span className="font-medium text-[var(--xo-ink)]" dir="rtl">
-              اردو
-            </span>{' '}
+            <span className="font-medium text-[var(--xo-ink)]">English</span> and{' '}
+            <span className="font-medium text-[var(--xo-ink)]">multilingual</span>{' '}
             vocabulary, build &lt;5ms voice snippets, capture scratchpad notes, and migrate safely
             from Wispr Flow.
           </p>

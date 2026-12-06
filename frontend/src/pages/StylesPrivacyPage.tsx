@@ -230,12 +230,10 @@ export function StylesPrivacyPage({
           </h1>
 
           <p className="max-w-2xl text-sm leading-relaxed text-[var(--xo-ink-muted)]">
-            Shape writing tone per app in{' '}
-            <span className="font-medium text-[var(--xo-ink)]">English (British)</span> and{' '}
-            <span className="font-medium text-[var(--xo-ink)]" dir="rtl">
-              اردو
-            </span>
-            , preview 1-hotkey Transforms live, and enforce local-only rules on sensitive apps.
+            Shape writing tone per app across{' '}
+            <span className="font-medium text-[var(--xo-ink)]">English</span> and{' '}
+            <span className="font-medium text-[var(--xo-ink)]">multilingual</span>{' '}
+            dictation, preview 1-hotkey Transforms live, and enforce local-only rules on sensitive apps.
           </p>
         </div>
 

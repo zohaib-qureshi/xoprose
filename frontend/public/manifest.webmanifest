@@ -2,7 +2,7 @@
   "id": "/mobile",
   "name": "XoProse — Voice Agent & Remote Mic",
   "short_name": "XoProse",
-  "description": "Unlimited local & BYOK multilingual voice agent with British English + Urdu (اردو) support and LAN Desktop Remote Mic.",
+  "description": "Local-first, unlimited voice-to-prose engine with offline Whisper, optional BYOK, multilingual support, and LAN Desktop Remote Mic.",
   "lang": "en-GB",
   "dir": "auto",
   "start_url": "/mobile",
