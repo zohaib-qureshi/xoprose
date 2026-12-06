@@ -38,3 +38,6 @@ certs/
 design-system/
 docs/conversation_history.md
 docs/assets/floating_pill_reference.png
+
+.vercel
+.env*

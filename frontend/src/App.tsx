@@ -11,12 +11,40 @@ import type { HealthResponse, HistoryEntry } from './types/api';
 
 const HistoryPage = lazy(() => import('./pages/HistoryPage').then((m) => ({ default: m.HistoryPage })));
 const HomeInsightsPage = lazy(() => import('./pages/HomeInsightsPage').then((m) => ({ default: m.HomeInsightsPage })));
+const LandingPage = lazy(() => import('./pages/LandingPage').then((m) => ({ default: m.LandingPage })));
 const LibraryMigrationPage = lazy(() => import('./pages/LibraryMigrationPage').then((m) => ({ default: m.LibraryMigrationPage })));
 const MobileCompanionPage = lazy(() => import('./pages/MobileCompanionPage').then((m) => ({ default: m.MobileCompanionPage })));
 const SettingsPage = lazy(() => import('./pages/SettingsPage').then((m) => ({ default: m.SettingsPage })));
 const StylesPrivacyPage = lazy(() => import('./pages/StylesPrivacyPage').then((m) => ({ default: m.StylesPrivacyPage })));
 
 const SIDEBAR_COLLAPSED_KEY = 'xoprose.sidebar.collapsed';
+
+function isLocalHostname(host: string): boolean {
+  const h = host.toLowerCase();
+  if (h === 'localhost' || h === '127.0.0.1' || h === '[::1]' || h.endsWith('.local')) {
+    return true;
+  }
+  if (/^192\.168\.\d+\.\d+$/.test(h) || /^10\.\d+\.\d+\.\d+$/.test(h)) {
+    return true;
+  }
+  const m172 = h.match(/^172\.(\d+)\.\d+\.\d+$/);
+  if (m172) {
+    const second = Number(m172[1]);
+    if (second >= 16 && second <= 31) return true;
+  }
+  return false;
+}
+
+function isHostedWeb(): boolean {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('landing') === '1') return true;
+    if (params.get('app') === '1') return false;
+    return !isLocalHostname(window.location.hostname);
+  } catch {
+    return false;
+  }
+}
 
 function readSidebarCollapsed(): boolean {
   try {
@@ -29,6 +57,51 @@ function readSidebarCollapsed(): boolean {
 export default function App() {
   const { page, navigate } = useRoute();
   const { theme, isDark, setTheme, toggleTheme, applyExternalTheme } = useTheme();
+
+  if (isHostedWeb() && page !== 'mobile') {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-[var(--xo-canvas)]" role="status" />}>
+        <LandingPage
+          isDark={isDark}
+          onToggleTheme={toggleTheme}
+          onOpenMobile={() => navigate('mobile')}
+        />
+      </Suspense>
+    );
+  }
+
+  return (
+    <DashboardApp
+      page={page}
+      navigate={navigate}
+      theme={theme}
+      isDark={isDark}
+      setTheme={setTheme}
+      toggleTheme={toggleTheme}
+      applyExternalTheme={applyExternalTheme}
+    />
+  );
+}
+
+interface DashboardAppProps {
+  page: ReturnType<typeof useRoute>['page'];
+  navigate: ReturnType<typeof useRoute>['navigate'];
+  theme: ReturnType<typeof useTheme>['theme'];
+  isDark: boolean;
+  setTheme: ReturnType<typeof useTheme>['setTheme'];
+  toggleTheme: () => void;
+  applyExternalTheme: ReturnType<typeof useTheme>['applyExternalTheme'];
+}
+
+function DashboardApp({
+  page,
+  navigate,
+  theme,
+  isDark,
+  setTheme,
+  toggleTheme,
+  applyExternalTheme,
+}: DashboardAppProps) {
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(readSidebarCollapsed);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [health, setHealth] = useState<HealthResponse | null>(null);
