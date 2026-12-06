@@ -8,7 +8,7 @@ import type {
   WsEventMessage,
 } from '../types/api';
 
-const DEFAULT_STATUS: DaemonStatusPayload = {
+export const DEFAULT_STATUS: DaemonStatusPayload = {
   status: 'idle',
   context_badge: '',
   audio_levels: [0, 0, 0, 0, 0, 0, 0, 0, 0],

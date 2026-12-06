@@ -80,6 +80,7 @@ export interface MobileCompanionPageProps {
   health: HealthResponse | null;
   syncRevision: number;
   lastCompletedEntry: HistoryEntry | null;
+  defaultMode?: CompanionMode;
 }
 
 type CompanionMode = 'paired' | 'standalone';
@@ -192,6 +193,7 @@ export function MobileCompanionPage({
   connectionState,
   syncRevision,
   lastCompletedEntry,
+  defaultMode = 'paired',
 }: MobileCompanionPageProps) {
   // Parse ?pair=, ?token=, ?api=, ?mode= from companion QR / URL
   const initialQuery = useMemo(() => {
@@ -212,7 +214,7 @@ export function MobileCompanionPage({
   }, []);
 
   const [companionMode, setCompanionMode] = useState<CompanionMode>(
-    () => initialQuery.requestedMode ?? 'paired',
+    () => initialQuery.requestedMode ?? (initialQuery.pairToken ? 'paired' : defaultMode),
   );
   const [userChoseMode, setUserChoseMode] = useState<boolean>(
     Boolean(initialQuery.requestedMode || initialQuery.pairToken),

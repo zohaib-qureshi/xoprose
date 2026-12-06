@@ -1,8 +1,10 @@
 ﻿import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { motion } from 'motion/react';
+import { ArrowLeft, Moon, Sun } from 'lucide-react';
+import { XoProseLogo3D } from './components/brand/XoProseLogo3D';
 import { Sidebar } from './components/Sidebar';
 import { TopBar } from './components/TopBar';
-import { useDaemonSocket } from './hooks/useDaemonSocket';
+import { DEFAULT_STATUS, useDaemonSocket } from './hooks/useDaemonSocket';
 import { useRoute } from './hooks/useRoute';
 import { useTheme } from './hooks/useTheme';
 import { api } from './lib/api';
@@ -58,7 +60,59 @@ export default function App() {
   const { page, navigate } = useRoute();
   const { theme, isDark, setTheme, toggleTheme, applyExternalTheme } = useTheme();
 
-  if (isHostedWeb() && page !== 'mobile') {
+  if (isHostedWeb()) {
+    if (page === 'mobile') {
+      return (
+        <div className="xo-canvas-pattern min-h-screen bg-[var(--xo-canvas)] text-[var(--xo-ink)]">
+          <header className="sticky top-0 z-30 border-b border-[var(--xo-border-subtle)] bg-[var(--xo-glass-bg)] backdrop-blur-lg">
+            <div className="mx-auto flex max-w-[1040px] items-center justify-between gap-4 px-5 py-3 sm:px-8">
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => navigate('home')}
+                  className="xo-pressable inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--xo-border)] bg-[var(--xo-surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--xo-ink-secondary)] transition-colors hover:bg-[var(--xo-surface-subtle)] hover:text-[var(--xo-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--xo-accent)]"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Home</span>
+                </button>
+                <div className="flex items-center gap-2">
+                  <XoProseLogo3D size="sm" status="idle" />
+                  <span className="font-serif text-lg font-semibold tracking-tight text-[var(--xo-ink)]">
+                    XoProse
+                  </span>
+                  <span className="hidden font-mono text-[11px] text-[var(--xo-ink-muted)] sm:inline">
+                    Standalone Web Mic
+                  </span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+                className="xo-pressable inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-[var(--xo-border)] bg-[var(--xo-surface)] text-[var(--xo-ink-secondary)] transition-colors hover:bg-[var(--xo-surface-subtle)] hover:text-[var(--xo-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--xo-accent)]"
+              >
+                {isDark ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
+              </button>
+            </div>
+          </header>
+
+          <main className="mx-auto max-w-[1040px] px-5 py-7 sm:px-8 sm:py-9">
+            <Suspense fallback={<div className="text-sm text-[var(--xo-ink-muted)]" role="status">Loading…</div>}>
+              <MobileCompanionPage
+                daemon={DEFAULT_STATUS}
+                connectionState="disconnected"
+                health={null}
+                syncRevision={0}
+                lastCompletedEntry={null}
+                defaultMode="standalone"
+              />
+            </Suspense>
+          </main>
+        </div>
+      );
+    }
+
     return (
       <Suspense fallback={<div className="min-h-screen bg-[var(--xo-canvas)]" role="status" />}>
         <LandingPage
