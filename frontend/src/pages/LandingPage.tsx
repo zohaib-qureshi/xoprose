@@ -31,28 +31,16 @@ const INSTALL_CMD = `git clone https://github.com/zohaib-qureshi/xoprose.git
 cd xoprose
 powershell -ExecutionPolicy Bypass -File .\\setup_windows.ps1 -Launch`;
 
-const SAMPLES = {
-  en: {
-    label: 'English (UK)',
-    dir: 'ltr' as const,
-    raw: 'Um, let’s meet at 3, actually make it 4:30, uh, and organise the colour palette for the review.',
-    clean: 'Let’s meet at 4:30 and organise the colour palette for the review.',
-    notes: ['Filler words stripped', 'Self-correction resolved', 'UK spelling preserved'],
-  },
-  ur: {
-    label: 'اردو · Urdu',
-    dir: 'rtl' as const,
-    raw: 'مطلب ہم کل صبح دس بجے، نہیں ساڑھے دس بجے میٹنگ رکھ لیتے ہیں تاکہ سب تیار ہوں۔',
-    clean: 'ہم کل صبح ساڑھے دس بجے میٹنگ رکھ لیتے ہیں تاکہ سب تیار ہوں۔',
-    notes: ['90+ Whisper languages', 'Natural script flow', 'Zero cloud lock-in'],
-  },
+const CLEANUP_SAMPLE = {
+  label: 'UK English',
+  raw: 'I was thinking we could maybe, uh, push the launch to Tuesday, no actually Thursday, so we have time to fix the login bug.',
+  clean: "Let's move the launch to Thursday so we have time to fix the login bug.",
+  notes: ['Fillers removed', 'Self-correction fixed', 'Sharper word choice'],
 };
 
 export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPageProps) {
-  const [sampleLang, setSampleLang] = useState<'en' | 'ur'>('en');
   const [copiedCmd, setCopiedCmd] = useState(false);
   const shouldReduceMotion = useReducedMotion();
-  const activeSample = SAMPLES[sampleLang];
 
   async function handleCopyInstall() {
     try {
@@ -125,7 +113,7 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
       </header>
 
       <main id="top" className="mx-auto max-w-[1140px] px-5 pb-20 pt-8 sm:px-8 sm:pt-14">
-        {/* Open Editorial Hero — sits directly on the warm canvas without a boxed white slab */}
+        {/* Open Editorial Hero: sits directly on the warm canvas without a boxed white slab */}
         <motion.section
           initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
@@ -136,23 +124,21 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
             {/* Left Column: Value Proposition & Conversion-Focused Download CTA */}
             <div>
               <p className="xo-eyebrow text-[var(--xo-accent)]">
-                Windows 10 &amp; 11 · Open Source · Apache-2.0
+                Windows 10 &amp; 11 · Open Source · Free on GitHub
               </p>
 
               <h1 className="xo-h1 mt-4">
                 Raw speech goes in.{' '}
                 <span className="block italic text-[var(--xo-accent)] sm:inline">
-                  Finished prose
+                  Clear writing
                 </span>{' '}
                 comes out.
               </h1>
 
               <p className="xo-lead mt-4 max-w-[48ch]">
-                A local-first Windows voice agent powered by offline{' '}
-                <code className="rounded border border-[var(--xo-border-subtle)] bg-[var(--xo-surface-subtle)] px-1.5 py-0.5 font-mono text-[0.86em] text-[var(--xo-ink)]">
-                  faster-whisper
-                </code>
-                , optional BYOK cleanup, and a floating HUD that never steals focus.
+                Turn your voice into clean text in any Windows app. XoProse strips filler words,
+                fixes mid-sentence changes, and helps you pick sharper words, all offline on your PC
+                or with your own API key.
               </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -163,7 +149,7 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
                   className="xo-pressable inline-flex cursor-pointer items-center gap-2.5 rounded-xl bg-[var(--xo-accent)] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_2px_10px_rgba(19,93,88,0.24)] transition-all hover:bg-[var(--xo-accent-bright)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--xo-accent)] focus-visible:ring-offset-2 dark:text-[#0d0f11] dark:shadow-[0_2px_14px_rgba(45,212,191,0.2)]"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
-                  <span>Download for Windows</span>
+                  <span>Get it on GitHub</span>
                 </a>
 
                 <button
@@ -177,7 +163,7 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
               </div>
 
               <div className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--xo-ink-muted)]">
-                <span>v0.1 · Windows 10/11 (x64) · No account required</span>
+                <span>Windows 10/11 (x64) · No account or subscription</span>
                 <a
                   href="#quickstart"
                   className="inline-flex cursor-pointer items-center gap-1 font-medium text-[var(--xo-accent)] transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--xo-accent)]"
@@ -191,16 +177,16 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
               <dl className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2.5 border-t border-[var(--xo-border-subtle)] pt-5 text-xs text-[var(--xo-ink-secondary)]">
                 <div className="flex items-center gap-1.5">
                   <Cpu className="h-3.5 w-3.5 text-[var(--xo-accent)]" aria-hidden="true" />
-                  <dd>Offline Whisper + BYOK</dd>
+                  <dd>Offline speech-to-text</dd>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <Lock className="h-3.5 w-3.5 text-[var(--xo-accent)]" aria-hidden="true" />
-                  <dd>100% local SQLite</dd>
+                  <dd>Local SQLite history</dd>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <Keyboard className="h-3.5 w-3.5 text-[var(--xo-accent)]" aria-hidden="true" />
                   <dd>
-                    Hotkey{' '}
+                    Hold{' '}
                     <kbd className="rounded border border-[var(--xo-border)] bg-[var(--xo-surface-subtle)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--xo-ink)]">
                       Ctrl + Win
                     </kbd>
@@ -222,11 +208,11 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--xo-border-subtle)] pb-4">
                   <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--xo-accent)]">
                     <span className="h-2.5 w-2.5 rounded-full bg-[var(--xo-accent)]" aria-hidden="true" />
-                    Local Whisper · English (UK)
+                    Local Whisper · English
                   </span>
                   <div className="flex items-center gap-2">
                     <span className="hidden font-mono text-[10px] text-[var(--xo-ink-muted)] sm:inline">
-                      Active app: Outlook
+                      Typing in: Outlook
                     </span>
                     <kbd className="rounded border border-[var(--xo-border)] bg-[var(--xo-surface-subtle)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--xo-ink)]">
                       CTRL + WIN
@@ -255,7 +241,7 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
                         Pasted into your app
                       </span>
                       <span className="font-mono text-[10px] text-[var(--xo-accent)]">
-                        100% local · UK spelling
+                        Offline · Ready to send
                       </span>
                     </div>
                     <p className="mt-1.5 text-[17px] font-medium leading-relaxed text-[var(--xo-ink)] sm:text-[18px]">
@@ -289,7 +275,7 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
                     </span>
                   </div>
                   <span className="font-mono text-[11px] text-[var(--xo-ink-muted)]">
-                    Non-focus-stealing floating HUD · works in any Windows app
+                    Floating mic bar · stays out of your cursor&apos;s way
                   </span>
                 </div>
 
@@ -298,7 +284,7 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
                     <div className="xo-tabular font-mono text-xs font-semibold text-[var(--xo-ink)]">
                       0 bytes
                     </div>
-                    <div className="text-[11px] text-[var(--xo-ink-muted)]">Sent to cloud</div>
+                    <div className="text-[11px] text-[var(--xo-ink-muted)]">Sent to cloud by default</div>
                   </div>
                   <div>
                     <div className="xo-tabular font-mono text-xs font-semibold text-[var(--xo-ink)]">
@@ -318,17 +304,17 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
           </div>
         </motion.section>
 
-        {/* Multilingual & Live Cleanup Preview (Moved below Hero) */}
+        {/* Clean Speech & Speaking Clearly Preview */}
         <section className="mt-16 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
-            <p className="xo-eyebrow text-[var(--xo-accent)]">Multilingual Cleanup</p>
+            <p className="xo-eyebrow text-[var(--xo-accent)]">Speak Clearly</p>
             <h2 className="xo-section-h2 mt-2">
-              Built for British English, Urdu, and <span className="xo-tabular">90+</span> languages
+              Built for <span className="xo-tabular">90+</span> languages
             </h2>
             <p className="xo-body mt-3">
-              Spoken fillers, hesitations, and mid-sentence self-corrections are stripped locally before
-              text is pasted into your active app, preserving British English spelling or natural Urdu
-              script without cloud lock-in.
+              XoProse cuts out &quot;um&quot;s, pauses, and mid-sentence restarts before pasting into
+              your app. Local phrase coaching also tracks repeated habits so you can speak more
+              clearly and choose sharper words over time.
             </p>
           </div>
 
@@ -340,22 +326,9 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
               <span className="xo-eyebrow font-mono">
                 Live Cleanup Preview
               </span>
-              <div className="inline-flex rounded-lg border border-[var(--xo-border)] bg-[var(--xo-surface-subtle)] p-0.5">
-                {(['en', 'ur'] as const).map((key) => (
-                  <button
-                    key={key}
-                    type="button"
-                    onClick={() => setSampleLang(key)}
-                    className={`cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--xo-accent)] ${
-                      sampleLang === key
-                        ? 'bg-[var(--xo-surface)] text-[var(--xo-ink)] shadow-xs'
-                        : 'text-[var(--xo-ink-muted)] hover:text-[var(--xo-ink)]'
-                    }`}
-                  >
-                    {SAMPLES[key].label}
-                  </button>
-                ))}
-              </div>
+              <span className="rounded-md border border-[var(--xo-border)] bg-[var(--xo-surface-subtle)] px-2.5 py-1 text-xs font-medium text-[var(--xo-ink)]">
+                {CLEANUP_SAMPLE.label}
+              </span>
             </div>
 
             <div className="mt-4 space-y-3.5">
@@ -363,26 +336,23 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
                 <div className="font-mono text-[11px] uppercase tracking-wide text-[var(--xo-ink-muted)]">
                   Spoken Input
                 </div>
-                <p
-                  dir="auto"
-                  className="mt-1.5 text-sm leading-relaxed text-[var(--xo-ink-secondary)] line-through decoration-rose-500/45"
-                >
-                  {activeSample.raw}
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--xo-ink-secondary)] line-through decoration-rose-500/45">
+                  {CLEANUP_SAMPLE.raw}
                 </p>
               </div>
 
               <div className="rounded-xl border border-[var(--xo-accent)]/30 bg-[var(--xo-accent-soft)]/50 p-3.5">
                 <div className="font-mono text-[11px] uppercase tracking-wide text-[var(--xo-accent)]">
-                  Finished Prose
+                  Clean Writing
                 </div>
-                <p dir="auto" className="mt-1.5 text-sm font-medium leading-relaxed text-[var(--xo-ink)]">
-                  {activeSample.clean}
+                <p className="mt-1.5 text-sm font-medium leading-relaxed text-[var(--xo-ink)]">
+                  {CLEANUP_SAMPLE.clean}
                 </p>
               </div>
             </div>
 
             <ul className="mt-4 flex flex-wrap gap-2">
-              {activeSample.notes.map((note) => (
+              {CLEANUP_SAMPLE.notes.map((note) => (
                 <li
                   key={note}
                   className="inline-flex items-center gap-1 rounded-full border border-[var(--xo-border)] bg-[var(--xo-canvas)] px-2.5 py-1 text-[11px] text-[var(--xo-ink-secondary)]"
@@ -398,13 +368,13 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
         {/* Bento Feature Grid */}
         <section id="features" className="mt-16">
           <div className="max-w-[65ch]">
-            <p className="xo-eyebrow mb-2">Architecture</p>
+            <p className="xo-eyebrow mb-2">How It Works</p>
             <h2 className="xo-section-h2">
-              Built for fast, private desktop dictation
+              Simple speech-to-text, full local control
             </h2>
             <p className="xo-body mt-2.5">
-              Run completely offline on your PC or pair with your own API keys, with no word caps,
-              no subscriptions, and no cloud database.
+              Run offline on your PC or plug in your own API key. No word limits, no monthly fees,
+              and no cloud account.
             </p>
           </div>
 
@@ -414,13 +384,13 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
                 <Cpu className="h-4 w-4" aria-hidden="true" />
               </div>
               <h3 className="xo-h3 mt-3.5">
-                Unlimited Hybrid Engine
+                Offline by Default, Your Key Optional
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-[var(--xo-ink-secondary)]">
-                Transcribe offline using local <code className="font-mono text-xs">faster-whisper</code>{' '}
-                (<code className="font-mono text-xs">int8</code> CPU) or connect your own BYOK keys for{' '}
-                <strong>Groq</strong>, <strong>Grok</strong>, <strong>Gemini</strong>, or{' '}
-                <strong>OpenAI</strong> with automatic offline fallback.
+                Transcribe offline with local <code className="font-mono text-xs">faster-whisper</code>,
+                or add your own API key for <strong>Groq</strong>, <strong>Grok</strong>,{' '}
+                <strong>Gemini</strong>, or <strong>OpenAI</strong> for extra polish. Falls back to
+                offline mode automatically if you lose connection.
               </p>
             </article>
 
@@ -429,11 +399,11 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
                 <ShieldCheck className="h-4 w-4" aria-hidden="true" />
               </div>
               <h3 className="xo-h3 mt-3.5">
-                Privacy Blocklist
+                Automatic App Privacy
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-[var(--xo-ink-secondary)]">
-                Detects the active Windows app in <span className="xo-tabular">&lt;5ms</span> and forces
-                Local-Only Mode inside password managers and private browser windows.
+                Checks your active Windows app in <span className="xo-tabular">&lt;5ms</span> and
+                switches to offline-only mode inside password managers and private browser windows.
               </p>
             </article>
 
@@ -442,11 +412,12 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
                 <Globe className="h-4 w-4" aria-hidden="true" />
               </div>
               <h3 className="xo-h3 mt-3.5">
-                English &amp; Multilingual
+                90+ Languages, Zero Lock-In
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-[var(--xo-ink-secondary)]">
-                Preserves British English spelling by default while supporting Urdu (<span dir="auto">اردو</span>)
-                and <span className="xo-tabular">90+</span> Whisper languages.
+                Speak in English or switch across <span className="xo-tabular">90+</span> languages
+                offline. Hold <code className="font-mono text-xs">Ctrl + Win</code> in any app
+                without opening the Start Menu.
               </p>
             </article>
 
@@ -455,12 +426,12 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
                 <Smartphone className="h-4 w-4" aria-hidden="true" />
               </div>
               <h3 className="xo-h3 mt-3.5">
-                Cross-Device Mobile Remote Mic &amp; Standalone PWA
+                Use Your Phone as a Wireless Mic
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-[var(--xo-ink-secondary)]">
-                Scan a LAN QR code from your Windows dashboard to dictate straight into your PC from your
-                phone over Wi-Fi, or open <code className="font-mono text-xs">/mobile</code> anywhere on
-                4G/5G in Standalone BYOK mode.
+                Scan a QR code from your desktop app to dictate straight to your PC over Wi-Fi, or
+                open <code className="font-mono text-xs">/mobile</code> on mobile data with your own
+                API key.
               </p>
             </article>
           </div>
@@ -475,7 +446,7 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
             <div className="flex items-center gap-2.5">
               <Terminal className="h-5 w-5 text-[var(--xo-accent)]" aria-hidden="true" />
               <h2 className="xo-section-h2">
-                Run Locally on Windows
+                Install from GitHub on Windows
               </h2>
             </div>
 
@@ -498,8 +469,9 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
             </button>
           </div>
           <p className="xo-body mt-2">
-            The desktop engine runs locally on port <code className="xo-tabular font-mono text-xs">8765</code> and
-            stores all history in <code className="font-mono text-xs">backend/data/xoprose.db</code>.
+            Clone the repo and run the PowerShell setup script. The app runs locally on port{' '}
+            <code className="xo-tabular font-mono text-xs">8765</code> and saves your history in{' '}
+            <code className="font-mono text-xs">backend/data/xoprose.db</code>.
           </p>
 
           <pre className="mt-4 overflow-x-auto rounded-xl border border-[var(--xo-border-subtle)] bg-[var(--xo-canvas)] p-4 font-mono text-xs leading-relaxed text-[var(--xo-ink)]">
@@ -510,9 +482,9 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
         {/* Bottom Conversion Band */}
         <section className="mt-14 flex flex-col items-start justify-between gap-6 rounded-2xl border border-[var(--xo-border)] bg-[var(--xo-surface-subtle)]/75 p-6 sm:flex-row sm:items-center sm:p-8">
           <div>
-            <h2 className="xo-h3">Ready to dictate without the cloud?</h2>
+            <h2 className="xo-h3">Ready to write faster with your voice?</h2>
             <p className="mt-1 text-sm text-[var(--xo-ink-secondary)]">
-              Free, Apache-2.0 open source, and built for Windows 10 &amp; 11.
+              Free, open source (Apache-2.0), and built for Windows 10 and 11.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -523,7 +495,7 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
               className="xo-pressable inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[var(--xo-accent)] px-5 py-3 text-sm font-semibold text-white shadow-[0_2px_10px_rgba(19,93,88,0.22)] transition-all hover:bg-[var(--xo-accent-bright)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--xo-accent)] dark:text-[#0d0f11]"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
-              <span>Download for Windows</span>
+              <span>Get it on GitHub</span>
             </a>
             <button
               type="button"
