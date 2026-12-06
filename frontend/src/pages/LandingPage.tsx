@@ -68,7 +68,7 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
     <div className="xo-canvas-pattern min-h-screen bg-[var(--xo-canvas)] text-[var(--xo-ink)] selection:bg-[var(--xo-accent-soft)] selection:text-[var(--xo-accent)]">
       {/* Translucent Frosted Navigation */}
       <header className="sticky top-0 z-30 border-b border-[var(--xo-border-subtle)] bg-[var(--xo-glass-bg)] backdrop-blur-lg">
-        <div className="mx-auto flex max-w-[1040px] items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
+        <div className="mx-auto flex max-w-[1140px] items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
           <a
             href="#top"
             className="flex cursor-pointer items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--xo-accent)]"
@@ -124,7 +124,7 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
         </div>
       </header>
 
-      <main id="top" className="mx-auto max-w-[1040px] px-5 pb-20 pt-8 sm:px-8 sm:pt-14">
+      <main id="top" className="mx-auto max-w-[1140px] px-5 pb-20 pt-8 sm:px-8 sm:pt-14">
         {/* Open Editorial Hero — sits directly on the warm canvas without a boxed white slab */}
         <motion.section
           initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
@@ -132,7 +132,7 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
           transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
           className="relative border-b border-[var(--xo-border)] pb-12 sm:pb-16"
         >
-          <div className="grid gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-12">
+          <div className="grid gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:items-center lg:gap-12">
             {/* Left Column: Value Proposition & Conversion-Focused Download CTA */}
             <div>
               <p className="xo-eyebrow text-[var(--xo-accent)]">
@@ -209,73 +209,109 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
               </dl>
             </div>
 
-            {/* Right Column: Elevated Product Showcase Card + Signature Floating Pill HUD */}
+            {/* Right Column: Prominent USP Showcase Card + Signature Floating Pill HUD */}
             <div className="relative">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-4 rounded-3xl bg-[radial-gradient(circle_at_70%_20%,var(--xo-accent-soft),transparent_68%)] opacity-80"
+                className="pointer-events-none absolute -inset-5 rounded-3xl bg-[radial-gradient(circle_at_65%_25%,var(--xo-accent-soft),transparent_70%)] opacity-90"
               />
               <div
-                className="relative rounded-2xl border border-[var(--xo-border)] bg-[#fcfaf6] p-5 shadow-[var(--xo-shadow-sheet)] sm:p-6 dark:bg-[#15181c]"
-                style={{ boxShadow: 'var(--xo-shadow-sheet), var(--xo-specular-edge)' }}
+                className="relative rounded-2xl border border-[var(--xo-border)] bg-[#fcfaf6] p-6 shadow-[0_14px_38px_rgba(28,25,23,0.08)] sm:p-7 dark:bg-[#15181c] dark:shadow-[0_18px_44px_rgba(0,0,0,0.45)]"
+                style={{ boxShadow: '0 14px 38px rgba(28, 25, 23, 0.08), var(--xo-specular-edge)' }}
               >
-                <div className="flex items-center justify-between gap-2 border-b border-[var(--xo-border-subtle)] pb-3.5">
-                  <span className="inline-flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--xo-accent)]">
-                    <span className="h-2 w-2 rounded-full bg-[var(--xo-accent)]" aria-hidden="true" />
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--xo-border-subtle)] pb-4">
+                  <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--xo-accent)]">
+                    <span className="h-2.5 w-2.5 rounded-full bg-[var(--xo-accent)]" aria-hidden="true" />
                     Local Whisper · English (UK)
                   </span>
-                  <kbd className="rounded border border-[var(--xo-border)] bg-[var(--xo-surface-subtle)] px-2 py-0.5 font-mono text-[10px] text-[var(--xo-ink-muted)]">
-                    CTRL + WIN
-                  </kbd>
+                  <div className="flex items-center gap-2">
+                    <span className="hidden font-mono text-[10px] text-[var(--xo-ink-muted)] sm:inline">
+                      Active app: Outlook
+                    </span>
+                    <kbd className="rounded border border-[var(--xo-border)] bg-[var(--xo-surface-subtle)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--xo-ink)]">
+                      CTRL + WIN
+                    </kbd>
+                  </div>
                 </div>
 
-                <div className="mt-4 space-y-3">
-                  <div className="rounded-xl border border-[var(--xo-border-subtle)] bg-[var(--xo-surface-subtle)]/75 px-3.5 py-2.5">
-                    <span className="block font-mono text-[10px] uppercase tracking-wider text-[var(--xo-ink-muted)]">
-                      Raw dictation
-                    </span>
-                    <p className="mt-1 text-sm text-[var(--xo-ink-muted)] line-through decoration-[var(--xo-ink-muted)]/50">
+                <div className="mt-5 space-y-3.5">
+                  <div className="rounded-xl border border-[var(--xo-border-subtle)] bg-[var(--xo-surface-subtle)]/80 px-4 py-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--xo-ink-muted)]">
+                        Spoken raw speech
+                      </span>
+                      <span className="font-mono text-[10px] text-[var(--xo-ink-muted)]">
+                        Fillers &amp; false starts
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-[15px] leading-relaxed text-[var(--xo-ink-muted)] line-through decoration-[var(--xo-ink-muted)]/50">
                       um let’s meet at 3, actually 4:30, uh, to finalise the colour palette
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-[var(--xo-accent)]/25 bg-[var(--xo-accent-soft)]/45 px-3.5 py-3">
-                    <span className="block font-mono text-[10px] uppercase tracking-wider text-[var(--xo-accent)]">
-                      Pasted prose
-                    </span>
-                    <p className="mt-1 text-[15px] font-medium leading-relaxed text-[var(--xo-ink)]">
+                  <div className="rounded-xl border border-[var(--xo-accent)]/30 bg-[var(--xo-accent-soft)]/55 px-4 py-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--xo-accent)]">
+                        Pasted into your app
+                      </span>
+                      <span className="font-mono text-[10px] text-[var(--xo-accent)]">
+                        100% local · UK spelling
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-[17px] font-medium leading-relaxed text-[var(--xo-ink)] sm:text-[18px]">
                       Let’s meet at 4:30 to finalise the colour palette.
                     </p>
                   </div>
                 </div>
 
                 {/* Non-focus-stealing Floating Pill HUD representation */}
-                <div className="mt-5 flex flex-col items-center gap-2">
+                <div className="mt-6 flex flex-col items-center gap-2.5">
                   <div
                     aria-label="XoProse floating pill HUD preview"
-                    className="inline-flex items-center gap-4 rounded-full border border-white/10 bg-[#111417] px-2.5 py-2 shadow-[0_10px_28px_rgba(17,20,23,0.28)]"
+                    className="inline-flex items-center gap-5 rounded-full border border-white/12 bg-[#111417] px-3.5 py-2.5 shadow-[0_14px_34px_rgba(17,20,23,0.34)]"
                   >
-                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-zinc-400">
-                      <X className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-zinc-400">
+                      <X className="h-4 w-4" aria-hidden="true" />
                     </span>
 
-                    <div className="flex items-center gap-1" aria-hidden="true">
-                      {[10, 16, 22, 14, 24, 18, 12, 20, 11].map((height, idx) => (
+                    <div className="flex items-center gap-1.5" aria-hidden="true">
+                      {[12, 20, 28, 18, 32, 24, 16, 26, 14].map((height, idx) => (
                         <span
                           key={idx}
-                          className="w-[2.5px] rounded-full bg-white/90"
+                          className="w-[3px] rounded-full bg-white/90"
                           style={{ height: `${height}px` }}
                         />
                       ))}
                     </div>
 
-                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#111417]">
-                      <Check className="h-3.5 w-3.5 stroke-[2.5]" aria-hidden="true" />
+                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#111417]">
+                      <Check className="h-4 w-4 stroke-[2.5]" aria-hidden="true" />
                     </span>
                   </div>
-                  <span className="font-mono text-[10px] text-[var(--xo-ink-muted)]">
-                    Non-focus-stealing floating HUD
+                  <span className="font-mono text-[11px] text-[var(--xo-ink-muted)]">
+                    Non-focus-stealing floating HUD · works in any Windows app
                   </span>
+                </div>
+
+                <div className="mt-5 grid grid-cols-3 gap-2 border-t border-[var(--xo-border-subtle)] pt-4 text-center">
+                  <div>
+                    <div className="xo-tabular font-mono text-xs font-semibold text-[var(--xo-ink)]">
+                      0 bytes
+                    </div>
+                    <div className="text-[11px] text-[var(--xo-ink-muted)]">Sent to cloud</div>
+                  </div>
+                  <div>
+                    <div className="xo-tabular font-mono text-xs font-semibold text-[var(--xo-ink)]">
+                      &lt;5 ms
+                    </div>
+                    <div className="text-[11px] text-[var(--xo-ink-muted)]">App privacy check</div>
+                  </div>
+                  <div>
+                    <div className="xo-tabular font-mono text-xs font-semibold text-[var(--xo-ink)]">
+                      90+
+                    </div>
+                    <div className="text-[11px] text-[var(--xo-ink-muted)]">Languages offline</div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -501,7 +537,7 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
       </main>
 
       <footer className="border-t border-[var(--xo-border-subtle)] bg-[var(--xo-surface)]/60">
-        <div className="mx-auto flex max-w-[1040px] flex-wrap items-center justify-between gap-4 px-5 py-6 text-xs text-[var(--xo-ink-muted)] sm:px-8">
+        <div className="mx-auto flex max-w-[1140px] flex-wrap items-center justify-between gap-4 px-5 py-6 text-xs text-[var(--xo-ink-muted)] sm:px-8">
           <span>XoProse · Local-First Voice Engine · Apache-2.0</span>
           <div className="flex items-center gap-4">
             <button
