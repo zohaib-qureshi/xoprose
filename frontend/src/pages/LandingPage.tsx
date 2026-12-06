@@ -333,9 +333,8 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
 
           <pre className="mt-4 overflow-x-auto rounded-xl border border-[var(--xo-border-subtle)] bg-[var(--xo-canvas)] p-4 font-mono text-xs leading-relaxed text-[var(--xo-ink)]">
 {`git clone https://github.com/zohaib-qureshi/xoprose.git
-cd xoprose/backend && python -m venv .venv && .\\.venv\\Scripts\\pip install -r requirements.txt
-cd ../frontend && npm install && npm run build
-# Then double-click start_xoprose.vbs in the repo root`}
+cd xoprose
+powershell -ExecutionPolicy Bypass -File .\\setup_windows.ps1 -Launch`}
           </pre>
         </section>
       </main>

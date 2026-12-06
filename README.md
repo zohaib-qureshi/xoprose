@@ -19,7 +19,16 @@ Website: [xoprose.co.uk](https://xoprose.co.uk)
 
 ## Quick Start (Windows From Source)
 
-### 1. Backend Setup (Python 3.12+)
+### 1-Click Automated Setup (Recommended)
+Run from PowerShell inside the downloaded/cloned repository root:
+```powershell
+powershell -ExecutionPolicy Bypass -File .\setup_windows.ps1
+```
+This checks for **Python 3.12+** and **Node.js 18+** (offering to install them via `winget` if missing), creates `backend/.venv`, installs Python & npm dependencies, builds `frontend/dist`, generates PWA icons, and installs your Desktop & Start Menu shortcuts. *(Pass `-Launch` to start XoProse immediately after setup.)*
+
+### Manual Setup (Optional)
+
+#### 1. Backend Setup (Python 3.12+)
 ```powershell
 cd backend
 python -m venv .venv
