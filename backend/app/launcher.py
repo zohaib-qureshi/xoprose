@@ -29,6 +29,7 @@ from app.tray import (
     DesktopPipelineCoordinator,
     LaunchAtLoginManager,
     XoProseSystemTray,
+    create_tray_icon,
     open_desktop_app_window,
 )
 from app.ws_hub import ws_hub
@@ -320,6 +321,7 @@ def run_unified_app(
             qapp = QtWidgets.QApplication(sys.argv)
         qapp.setQuitOnLastWindowClosed(False)
         qapp.setApplicationName(database.APP_NAME)
+        qapp.setWindowIcon(create_tray_icon("idle", size=64))
 
         hud = FloatingPillHUD(db_path=db_path)
         hotkey_manager: GlobalHotkeyManager | None = None

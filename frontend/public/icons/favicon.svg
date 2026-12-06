@@ -1,12 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
-  <rect x="4" y="4" width="120" height="120" rx="30" fill="#0F1113" stroke="#0F766E" stroke-width="3"/>
-  <rect x="18" y="34" width="92" height="60" rx="30" fill="#142224" stroke="#14B8A6" stroke-opacity="0.65" stroke-width="2"/>
-  <rect x="30" y="57" width="5" height="14" rx="2.5" fill="#2DD4BF"/>
-  <rect x="39" y="51" width="5" height="26" rx="2.5" fill="#2DD4BF"/>
-  <rect x="48" y="46" width="5" height="36" rx="2.5" fill="#2DD4BF"/>
-  <rect x="57" y="42" width="5" height="44" rx="2.5" fill="#F7F4EE"/>
-  <rect x="66" y="39" width="5" height="50" rx="2.5" fill="#F7F4EE"/>
-  <rect x="75" y="42" width="5" height="44" rx="2.5" fill="#F7F4EE"/>
-  <rect x="84" y="46" width="5" height="36" rx="2.5" fill="#2DD4BF"/>
-  <rect x="93" y="51" width="5" height="26" rx="2.5" fill="#2DD4BF"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="xo-bg" x1="14" y1="8" x2="106" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#19736C"/>
+      <stop offset="55%" stop-color="#11534F"/>
+      <stop offset="100%" stop-color="#093330"/>
+    </linearGradient>
+    <linearGradient id="xo-rim" x1="10" y1="6" x2="110" y2="114" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="rgba(255,252,245,0.55)"/>
+      <stop offset="48%" stop-color="rgba(255,255,255,0.12)"/>
+      <stop offset="100%" stop-color="rgba(6,28,26,0.5)"/>
+    </linearGradient>
+    <radialGradient id="xo-ambient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(153,246,228,0.22)"/>
+      <stop offset="100%" stop-color="transparent"/>
+    </radialGradient>
+    <linearGradient id="xo-arc-under" x1="31" y1="35" x2="92" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#99F6E4"/>
+      <stop offset="32%" stop-color="#2DD4BF"/>
+      <stop offset="48%" stop-color="#0B4F4A"/>
+      <stop offset="68%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#5EEAD4"/>
+    </linearGradient>
+    <linearGradient id="xo-ribbon" x1="25" y1="83" x2="95" y2="37" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#CCFBF1"/>
+      <stop offset="48%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F0FDFA"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="6.5" width="112" height="112" rx="32" fill="#062220"/>
+  <rect x="4" y="4" width="112" height="112" rx="32" fill="url(#xo-bg)" stroke="url(#xo-rim)" stroke-width="2.2"/>
+  <circle cx="60" cy="60" r="42" fill="url(#xo-ambient)"/>
+  <path d="M31 35 C42 26, 61 31, 69 49 C76 66, 85 77, 92 84" stroke="url(#xo-arc-under)" stroke-width="12.5" stroke-linecap="round"/>
+  <path d="M25 83 C36 93, 52 84, 60 61 C68 38, 84 27, 95 37" stroke="url(#xo-ribbon)" stroke-width="13.5" stroke-linecap="round"/>
 </svg>

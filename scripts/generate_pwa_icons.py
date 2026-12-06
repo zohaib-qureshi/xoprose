@@ -1,89 +1,55 @@
-"""Generate crisp anti-aliased PWA app icons for XoProse in frontend/public/icons/."""
+"""Generate crisp anti-aliased PWA, favicon, and Windows .ico icons matching XoProseLogo3D."""
 
 from __future__ import annotations
 
 from pathlib import Path
-from PIL import Image, ImageDraw
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+BACKEND_DIR = ROOT / "backend"
+if str(BACKEND_DIR) not in sys.path:
+    sys.path.insert(0, str(BACKEND_DIR))
+
+from app.brand_icon import render_brand_pil_image  # noqa: E402
+
 ICONS_DIR = ROOT / "frontend" / "public" / "icons"
-
-# Symmetrical 9-bar waveform heights matching XoProse's Floating Pill HUD
-WAVEFORM_BARS = (0.28, 0.48, 0.68, 0.86, 1.0, 0.86, 0.68, 0.48, 0.28)
-
-
-def render_xoprose_icon(size: int, *, maskable: bool = False) -> Image.Image:
-    """Render XoProse's dark editorial emblem with teal accent glow and 9-bar waveform."""
-    scale = 4
-    canvas_px = size * scale
-    img = Image.new("RGBA", (canvas_px, canvas_px), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(img)
-
-    if maskable:
-        # Full-bleed dark slate background so Android adaptive masks never clip corners
-        draw.rectangle((0, 0, canvas_px, canvas_px), fill=(15, 17, 19, 255))
-        safe_pad = int(canvas_px * 0.21)
-    else:
-        outer_pad = int(canvas_px * 0.04)
-        corner_r = int(canvas_px * 0.24)
-        draw.rounded_rectangle(
-            (outer_pad, outer_pad, canvas_px - outer_pad, canvas_px - outer_pad),
-            radius=corner_r,
-            fill=(15, 17, 19, 255),
-            outline=(45, 212, 191, 90),
-            width=max(2, int(canvas_px * 0.012)),
-        )
-        safe_pad = int(canvas_px * 0.16)
-
-    # Inner deep-teal subtle halo capsule
-    capsule_w = canvas_px - 2 * safe_pad
-    capsule_h = int(capsule_w * 0.58)
-    cap_x0 = (canvas_px - capsule_w) // 2
-    cap_y0 = (canvas_px - capsule_h) // 2
-    cap_x1 = cap_x0 + capsule_w
-    cap_y1 = cap_y0 + capsule_h
-    draw.rounded_rectangle(
-        (cap_x0, cap_y0, cap_x1, cap_y1),
-        radius=capsule_h // 2,
-        fill=(20, 34, 36, 255),
-        outline=(15, 118, 110, 220),
-        width=max(3, int(canvas_px * 0.014)),
-    )
-
-    # 9-bar symmetrical waveform inside the capsule
-    inner_w = int(capsule_w * 0.72)
-    max_bar_h = int(capsule_h * 0.62)
-    bar_count = len(WAVEFORM_BARS)
-    bar_w = max(4, int(inner_w / (bar_count * 1.85)))
-    gap = (inner_w - bar_w * bar_count) / max(1, bar_count - 1)
-    start_x = (canvas_px - inner_w) / 2.0
-    center_y = canvas_px / 2.0
-
-    for idx, ratio in enumerate(WAVEFORM_BARS):
-        bh = max(bar_w, int(max_bar_h * ratio))
-        bx0 = int(round(start_x + idx * (bar_w + gap)))
-        bx1 = bx0 + bar_w
-        by0 = int(round(center_y - bh / 2))
-        by1 = by0 + bh
-        # Center peak bar highlighted in warm white; outer bars transition to vibrant teal
-        color = (247, 244, 238, 255) if idx in (3, 4, 5) else (45, 212, 191, 255)
-        draw.rounded_rectangle((bx0, by0, bx1, by1), radius=bar_w // 2, fill=color)
-
-    return img.resize((size, size), Image.Resampling.LANCZOS)
 
 
 def write_svg_favicon(path: Path) -> None:
-    svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
-  <rect x="4" y="4" width="120" height="120" rx="30" fill="#0F1113" stroke="#0F766E" stroke-width="3"/>
-  <rect x="18" y="34" width="92" height="60" rx="30" fill="#142224" stroke="#14B8A6" stroke-opacity="0.65" stroke-width="2"/>
-  <rect x="30" y="57" width="5" height="14" rx="2.5" fill="#2DD4BF"/>
-  <rect x="39" y="51" width="5" height="26" rx="2.5" fill="#2DD4BF"/>
-  <rect x="48" y="46" width="5" height="36" rx="2.5" fill="#2DD4BF"/>
-  <rect x="57" y="42" width="5" height="44" rx="2.5" fill="#F7F4EE"/>
-  <rect x="66" y="39" width="5" height="50" rx="2.5" fill="#F7F4EE"/>
-  <rect x="75" y="42" width="5" height="44" rx="2.5" fill="#F7F4EE"/>
-  <rect x="84" y="46" width="5" height="36" rx="2.5" fill="#2DD4BF"/>
-  <rect x="93" y="51" width="5" height="26" rx="2.5" fill="#2DD4BF"/>
+    svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="xo-bg" x1="14" y1="8" x2="106" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#19736C"/>
+      <stop offset="55%" stop-color="#11534F"/>
+      <stop offset="100%" stop-color="#093330"/>
+    </linearGradient>
+    <linearGradient id="xo-rim" x1="10" y1="6" x2="110" y2="114" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="rgba(255,252,245,0.55)"/>
+      <stop offset="48%" stop-color="rgba(255,255,255,0.12)"/>
+      <stop offset="100%" stop-color="rgba(6,28,26,0.5)"/>
+    </linearGradient>
+    <radialGradient id="xo-ambient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(153,246,228,0.22)"/>
+      <stop offset="100%" stop-color="transparent"/>
+    </radialGradient>
+    <linearGradient id="xo-arc-under" x1="31" y1="35" x2="92" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#99F6E4"/>
+      <stop offset="32%" stop-color="#2DD4BF"/>
+      <stop offset="48%" stop-color="#0B4F4A"/>
+      <stop offset="68%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#5EEAD4"/>
+    </linearGradient>
+    <linearGradient id="xo-ribbon" x1="25" y1="83" x2="95" y2="37" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#CCFBF1"/>
+      <stop offset="48%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F0FDFA"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="6.5" width="112" height="112" rx="32" fill="#062220"/>
+  <rect x="4" y="4" width="112" height="112" rx="32" fill="url(#xo-bg)" stroke="url(#xo-rim)" stroke-width="2.2"/>
+  <circle cx="60" cy="60" r="42" fill="url(#xo-ambient)"/>
+  <path d="M31 35 C42 26, 61 31, 69 49 C76 66, 85 77, 92 84" stroke="url(#xo-arc-under)" stroke-width="12.5" stroke-linecap="round"/>
+  <path d="M25 83 C36 93, 52 84, 60 61 C68 38, 84 27, 95 37" stroke="url(#xo-ribbon)" stroke-width="13.5" stroke-linecap="round"/>
 </svg>
 """
     path.write_text(svg, encoding="utf-8")
@@ -99,7 +65,7 @@ def main() -> None:
     ]
     for filename, px, maskable in targets:
         out_path = ICONS_DIR / filename
-        render_xoprose_icon(px, maskable=maskable).save(out_path, format="PNG", optimize=True)
+        render_brand_pil_image(px, maskable=maskable).save(out_path, format="PNG", optimize=True)
         print(f"Generated {out_path} ({px}x{px}, maskable={maskable})")
 
     svg_path = ICONS_DIR / "favicon.svg"
@@ -107,8 +73,14 @@ def main() -> None:
     print(f"Generated {svg_path}")
 
     ico_path = ROOT / "scripts" / "xoprose.ico"
-    ico_sizes = [(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)]
-    render_xoprose_icon(256, maskable=False).save(ico_path, format="ICO", sizes=ico_sizes)
+    ico_sizes = [16, 24, 32, 48, 64, 128, 256]
+    ico_frames = [render_brand_pil_image(s, maskable=False) for s in ico_sizes]
+    ico_frames[-1].save(
+        ico_path,
+        format="ICO",
+        sizes=[(s, s) for s in ico_sizes],
+        append_images=ico_frames[:-1],
+    )
     print(f"Generated {ico_path}")
 
 

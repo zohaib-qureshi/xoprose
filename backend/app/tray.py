@@ -13,11 +13,11 @@ import threading
 from typing import Any, Callable, Literal, Protocol
 import webbrowser
 
-from PIL import Image, ImageDraw
 from PySide6 import QtCore, QtGui, QtWidgets
 
 from app import database
 from app.audio import AudioCaptureResult, AudioRecorder, ChimeKind, play_chime_async
+from app.brand_icon import render_brand_qicon
 from app.cleanup import CleanupEngine, CleanupResult
 from app.context_engine import ContextEngine, ContextEnvelope
 from app.feedback import PostPasteEditWatcher
@@ -177,49 +177,8 @@ def create_tray_icon(
     state: Literal["idle", "recording", "processing"] = "idle",
     size: int = 64,
 ) -> QtGui.QIcon:
-    """Render a crisp XoProse waveform icon with Pillow and return a QIcon."""
-    img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(img)
-
-    pad = max(2, size // 16)
-    radius = max(8, size // 4)
-    if state == "recording":
-        bg = (17, 18, 22, 255)
-        bar_color = (255, 255, 255, 255)
-    elif state == "processing":
-        bg = (51, 65, 85, 255)
-        bar_color = (45, 212, 191, 255)
-    else:
-        bg = (15, 118, 110, 255)  # Deep editorial teal
-        bar_color = (255, 255, 255, 255)
-
-    draw.rounded_rectangle((pad, pad, size - pad - 1, size - pad - 1), radius=radius, fill=bg)
-
-    # 5 crisp symmetrical waveform bars
-    bar_heights = (0.28, 0.48, 0.66, 0.48, 0.28)
-    bar_w = max(3, int(round(size * 0.08)))
-    gap = max(2, int(round(size * 0.06)))
-    total_w = len(bar_heights) * bar_w + (len(bar_heights) - 1) * gap
-    start_x = (size - total_w) // 2
-    cy = size // 2
-
-    for idx, ratio in enumerate(bar_heights):
-        bh = max(4, int(round(size * ratio)))
-        x0 = start_x + idx * (bar_w + gap)
-        y0 = cy - bh // 2
-        x1 = x0 + bar_w
-        y1 = y0 + bh
-        draw.rounded_rectangle((x0, y0, x1, y1), radius=max(1, bar_w // 2), fill=bar_color)
-
-    if state == "recording":
-        dot_r = max(4, size // 9)
-        cx = size - pad - dot_r - 1
-        dy = pad + dot_r + 1
-        draw.ellipse((cx - dot_r, dy - dot_r, cx + dot_r, dy + dot_r), fill=(239, 68, 68, 255))
-
-    raw = img.tobytes("raw", "RGBA")
-    qimage = QtGui.QImage(raw, size, size, size * 4, QtGui.QImage.Format.Format_RGBA8888).copy()
-    return QtGui.QIcon(QtGui.QPixmap.fromImage(qimage))
+    """Render the XoProse Precision Monolith & Kinetic Ribbon icon as a QIcon."""
+    return render_brand_qicon(size=size, state=state)
 
 
 def save_history_entry(
