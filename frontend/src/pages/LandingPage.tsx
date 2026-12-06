@@ -136,7 +136,7 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
               </h1>
 
               <p className="xo-lead mt-4 max-w-[48ch]">
-                Turn your voice into clean text in any Windows app. XoProse strips filler words,
+                Free, open-source voice-to-text for any Windows app. XoProse strips filler words,
                 fixes mid-sentence changes, and helps you pick sharper words, all offline on your PC
                 or with your own API key.
               </p>
@@ -149,7 +149,7 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
                   className="xo-pressable inline-flex cursor-pointer items-center gap-2.5 rounded-xl bg-[var(--xo-accent)] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_2px_10px_rgba(19,93,88,0.24)] transition-all hover:bg-[var(--xo-accent-bright)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--xo-accent)] focus-visible:ring-offset-2 dark:text-[#0d0f11] dark:shadow-[0_2px_14px_rgba(45,212,191,0.2)]"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
-                  <span>Get it on GitHub</span>
+                  <span>Download Free on GitHub</span>
                 </a>
 
                 <button
@@ -163,7 +163,7 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
               </div>
 
               <div className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--xo-ink-muted)]">
-                <span>Windows 10/11 (x64) · No account or subscription</span>
+                <span>100% free · Open source (Apache-2.0) · No subscription</span>
                 <a
                   href="#quickstart"
                   className="inline-flex cursor-pointer items-center gap-1 font-medium text-[var(--xo-accent)] transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--xo-accent)]"
@@ -373,8 +373,8 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
               Simple speech-to-text, full local control
             </h2>
             <p className="xo-body mt-2.5">
-              Run offline on your PC or plug in your own API key. No word limits, no monthly fees,
-              and no cloud account.
+              Free and open source under Apache-2.0. Run offline on your PC or plug in your own API
+              key, with no word limits, no monthly fees, and no cloud account.
             </p>
           </div>
 
@@ -495,7 +495,7 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
               className="xo-pressable inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[var(--xo-accent)] px-5 py-3 text-sm font-semibold text-white shadow-[0_2px_10px_rgba(19,93,88,0.22)] transition-all hover:bg-[var(--xo-accent-bright)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--xo-accent)] dark:text-[#0d0f11]"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
-              <span>Get it on GitHub</span>
+              <span>Download Free on GitHub</span>
             </a>
             <button
               type="button"
