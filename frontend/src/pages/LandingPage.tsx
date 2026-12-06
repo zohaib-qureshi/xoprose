@@ -250,9 +250,12 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
                   </div>
                 </div>
 
-                {/* Non-focus-stealing Floating Pill HUD representation */}
+                {/* Floating Pill HUD preview */}
                 <div className="mt-6 flex flex-col items-center gap-2.5">
-                  <div
+                  <motion.div
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 10, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    transition={{ duration: 0.38, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
                     aria-label="XoProse floating pill HUD preview"
                     className="inline-flex items-center gap-5 rounded-full border border-white/12 bg-[#111417] px-3.5 py-2.5 shadow-[0_14px_34px_rgba(17,20,23,0.34)]"
                   >
@@ -260,12 +263,40 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
                       <X className="h-4 w-4" aria-hidden="true" />
                     </span>
 
-                    <div className="flex items-center gap-1.5" aria-hidden="true">
-                      {[12, 20, 28, 18, 32, 24, 16, 26, 14].map((height, idx) => (
-                        <span
+                    <div className="flex h-8 items-center gap-1.5" aria-hidden="true">
+                      {[
+                        { h: 24, keys: [0.45, 0.95, 0.55, 0.85, 0.45], dur: 1.15 },
+                        { h: 28, keys: [0.65, 0.35, 1.0, 0.5, 0.65], dur: 1.3 },
+                        { h: 32, keys: [0.85, 0.45, 0.9, 0.4, 0.85], dur: 1.05 },
+                        { h: 28, keys: [0.5, 1.0, 0.4, 0.8, 0.5], dur: 1.25 },
+                        { h: 32, keys: [1.0, 0.5, 0.95, 0.6, 1.0], dur: 1.1 },
+                        { h: 30, keys: [0.7, 0.35, 0.95, 0.45, 0.7], dur: 1.35 },
+                        { h: 26, keys: [0.5, 0.9, 0.45, 0.95, 0.5], dur: 1.2 },
+                        { h: 30, keys: [0.8, 0.4, 0.95, 0.55, 0.8], dur: 1.12 },
+                        { h: 24, keys: [0.45, 0.85, 0.5, 0.75, 0.45], dur: 1.28 },
+                      ].map((bar, idx) => (
+                        <motion.span
                           key={idx}
-                          className="w-[3px] rounded-full bg-white/90"
-                          style={{ height: `${height}px` }}
+                          className="w-[3px] origin-center rounded-full bg-white/90"
+                          style={{ height: `${bar.h}px` }}
+                          animate={
+                            shouldReduceMotion
+                              ? undefined
+                              : {
+                                  scaleY: bar.keys,
+                                  opacity: [0.75, 1, 0.8, 0.95, 0.75],
+                                }
+                          }
+                          transition={
+                            shouldReduceMotion
+                              ? undefined
+                              : {
+                                  duration: bar.dur,
+                                  delay: idx * 0.08,
+                                  repeat: Infinity,
+                                  ease: 'easeInOut',
+                                }
+                          }
                         />
                       ))}
                     </div>
@@ -273,7 +304,7 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
                     <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#111417]">
                       <Check className="h-4 w-4 stroke-[2.5]" aria-hidden="true" />
                     </span>
-                  </div>
+                  </motion.div>
                   <span className="font-mono text-[11px] text-[var(--xo-ink-muted)]">
                     Floating mic bar · stays out of your cursor&apos;s way
                   </span>
