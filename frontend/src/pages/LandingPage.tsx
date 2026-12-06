@@ -1,12 +1,15 @@
 import { useState } from 'react';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import {
-  ArrowRight,
+  ArrowDown,
   Check,
+  Copy,
   Cpu,
+  Download,
   ExternalLink,
   Globe,
   Keyboard,
+  Lock,
   Mic,
   Moon,
   ShieldCheck,
@@ -24,6 +27,9 @@ interface LandingPageProps {
 }
 
 const GITHUB_URL = 'https://github.com/zohaib-qureshi/xoprose';
+const INSTALL_CMD = `git clone https://github.com/zohaib-qureshi/xoprose.git
+cd xoprose
+powershell -ExecutionPolicy Bypass -File .\\setup_windows.ps1 -Launch`;
 
 const SAMPLES = {
   en: {
@@ -44,7 +50,19 @@ const SAMPLES = {
 
 export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPageProps) {
   const [sampleLang, setSampleLang] = useState<'en' | 'ur'>('en');
+  const [copiedCmd, setCopiedCmd] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
   const activeSample = SAMPLES[sampleLang];
+
+  async function handleCopyInstall() {
+    try {
+      await navigator.clipboard.writeText(INSTALL_CMD);
+      setCopiedCmd(true);
+      window.setTimeout(() => setCopiedCmd(false), 2000);
+    } catch {
+      setCopiedCmd(false);
+    }
+  }
 
   return (
     <div className="xo-canvas-pattern min-h-screen bg-[var(--xo-canvas)] text-[var(--xo-ink)] selection:bg-[var(--xo-accent-soft)] selection:text-[var(--xo-accent)]">
@@ -106,106 +124,136 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
         </div>
       </header>
 
-      <main id="top" className="mx-auto max-w-[1040px] px-5 pb-20 pt-8 sm:px-8 sm:pt-12">
-        {/* Hero Banner Section */}
+      <main id="top" className="mx-auto max-w-[1040px] px-5 pb-20 pt-8 sm:px-8 sm:pt-14">
+        {/* Open Editorial Hero — sits directly on the warm canvas without a boxed white slab */}
         <motion.section
-          initial={{ opacity: 0, y: 8 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-          className="relative overflow-hidden rounded-3xl border border-[var(--xo-border)] bg-[var(--xo-surface)] p-6 shadow-[var(--xo-shadow-sheet)] sm:p-10"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, var(--xo-border-subtle) 1px, transparent 1px), linear-gradient(to bottom, var(--xo-border-subtle) 1px, transparent 1px)',
-            backgroundSize: '36px 36px',
-          }}
+          className="relative border-b border-[var(--xo-border)] pb-12 sm:pb-16"
         >
-          {/* Subtle top-right ambient teal glow */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[var(--xo-accent)]/10 blur-3xl"
-          />
-
-          <div className="relative">
-            {/* Top Meta Row */}
-            <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="grid gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-12">
+            {/* Left Column: Value Proposition & Conversion-Focused Download CTA */}
+            <div>
               <p className="xo-eyebrow text-[var(--xo-accent)]">
-                Windows &amp; Mobile PWA · Local-First
+                Windows 10 &amp; 11 · Open Source · Apache-2.0
               </p>
-              <span className="rounded-full border border-[var(--xo-border)] bg-[var(--xo-accent-soft)]/70 px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-[var(--xo-ink-secondary)]">
-                Local-First · Apache-2.0 · Open Source
-              </span>
-            </div>
 
-            {/* Two-Column Hero Content */}
-            <div className="mt-7 grid gap-8 lg:grid-cols-[1.12fr_0.88fr] lg:items-center lg:gap-10">
-              <div>
-                <h1 className="xo-h1">
-                  Raw speech goes in.{' '}
-                  <span className="block italic text-[var(--xo-accent)] sm:inline">
-                    Finished prose
-                  </span>{' '}
-                  comes out.
-                </h1>
+              <h1 className="xo-h1 mt-4">
+                Raw speech goes in.{' '}
+                <span className="block italic text-[var(--xo-accent)] sm:inline">
+                  Finished prose
+                </span>{' '}
+                comes out.
+              </h1>
 
-                <p className="xo-lead mt-4 max-w-[52ch]">
-                  Local-first Windows &amp; Mobile voice agent with offline{' '}
-                  <code className="rounded bg-[var(--xo-surface-subtle)] px-1.5 py-0.5 font-mono text-[0.88em]">
-                    faster-whisper
-                  </code>
-                  , optional BYOK, and a non-focus-stealing floating HUD.
-                </p>
+              <p className="xo-lead mt-4 max-w-[48ch]">
+                A local-first Windows voice agent powered by offline{' '}
+                <code className="rounded border border-[var(--xo-border-subtle)] bg-[var(--xo-surface-subtle)] px-1.5 py-0.5 font-mono text-[0.86em] text-[var(--xo-ink)]">
+                  faster-whisper
+                </code>
+                , optional BYOK cleanup, and a floating HUD that never steals focus.
+              </p>
 
-                <div className="mt-7 flex flex-wrap items-center gap-3">
-                  <a
-                    href={GITHUB_URL}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="xo-pressable inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[var(--xo-accent)] px-5 py-3 text-sm font-semibold text-white shadow-[var(--xo-shadow-card)] transition-opacity hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--xo-accent)] focus-visible:ring-offset-2 dark:text-[#0d0f11]"
-                  >
-                    <span>Download on GitHub</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <a
+                  href={GITHUB_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="xo-pressable inline-flex cursor-pointer items-center gap-2.5 rounded-xl bg-[var(--xo-accent)] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_2px_10px_rgba(19,93,88,0.24)] transition-all hover:bg-[var(--xo-accent-bright)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--xo-accent)] focus-visible:ring-offset-2 dark:text-[#0d0f11] dark:shadow-[0_2px_14px_rgba(45,212,191,0.2)]"
+                >
+                  <Download className="h-4 w-4" aria-hidden="true" />
+                  <span>Download for Windows</span>
+                </a>
 
-                  <button
-                    type="button"
-                    onClick={onOpenMobile}
-                    className="xo-pressable inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[var(--xo-border)] bg-[var(--xo-canvas)] px-5 py-3 text-sm font-medium text-[var(--xo-ink)] shadow-[var(--xo-shadow-card)] transition-colors hover:bg-[var(--xo-surface-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--xo-accent)]"
-                  >
-                    <Smartphone className="h-4 w-4 text-[var(--xo-accent)]" aria-hidden="true" />
-                    <span>Try Standalone Web Mic</span>
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={onOpenMobile}
+                  className="xo-pressable inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[var(--xo-border)] bg-[var(--xo-surface-subtle)]/80 px-5 py-3.5 text-sm font-medium text-[var(--xo-ink)] transition-colors hover:bg-[var(--xo-surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--xo-accent)]"
+                >
+                  <Smartphone className="h-4 w-4 text-[var(--xo-accent)]" aria-hidden="true" />
+                  <span>Try Web Mic</span>
+                </button>
               </div>
 
-              {/* Inline Transformation Card + Floating Pill HUD */}
+              <div className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--xo-ink-muted)]">
+                <span>v0.1 · Windows 10/11 (x64) · No account required</span>
+                <a
+                  href="#quickstart"
+                  className="inline-flex cursor-pointer items-center gap-1 font-medium text-[var(--xo-accent)] transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--xo-accent)]"
+                >
+                  <span>Quick PowerShell install</span>
+                  <ArrowDown className="h-3 w-3" aria-hidden="true" />
+                </a>
+              </div>
+
+              {/* Quiet, scannable trust strip */}
+              <dl className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2.5 border-t border-[var(--xo-border-subtle)] pt-5 text-xs text-[var(--xo-ink-secondary)]">
+                <div className="flex items-center gap-1.5">
+                  <Cpu className="h-3.5 w-3.5 text-[var(--xo-accent)]" aria-hidden="true" />
+                  <dd>Offline Whisper + BYOK</dd>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <Lock className="h-3.5 w-3.5 text-[var(--xo-accent)]" aria-hidden="true" />
+                  <dd>100% local SQLite</dd>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <Keyboard className="h-3.5 w-3.5 text-[var(--xo-accent)]" aria-hidden="true" />
+                  <dd>
+                    Hotkey{' '}
+                    <kbd className="rounded border border-[var(--xo-border)] bg-[var(--xo-surface-subtle)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--xo-ink)]">
+                      Ctrl + Win
+                    </kbd>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            {/* Right Column: Elevated Product Showcase Card + Signature Floating Pill HUD */}
+            <div className="relative">
               <div
-                className="rounded-2xl border border-[var(--xo-border)] bg-[var(--xo-canvas)] p-5 shadow-[var(--xo-shadow-sheet)]"
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-4 rounded-3xl bg-[radial-gradient(circle_at_70%_20%,var(--xo-accent-soft),transparent_68%)] opacity-80"
+              />
+              <div
+                className="relative rounded-2xl border border-[var(--xo-border)] bg-[#fcfaf6] p-5 shadow-[var(--xo-shadow-sheet)] sm:p-6 dark:bg-[#15181c]"
                 style={{ boxShadow: 'var(--xo-shadow-sheet), var(--xo-specular-edge)' }}
               >
-                <div className="flex items-center justify-between gap-2 border-b border-[var(--xo-border-subtle)] pb-3">
+                <div className="flex items-center justify-between gap-2 border-b border-[var(--xo-border-subtle)] pb-3.5">
                   <span className="inline-flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--xo-accent)]">
                     <span className="h-2 w-2 rounded-full bg-[var(--xo-accent)]" aria-hidden="true" />
-                    Local Whisper · English
+                    Local Whisper · English (UK)
                   </span>
-                  <kbd className="rounded border border-[var(--xo-border)] bg-[var(--xo-surface)] px-2 py-0.5 font-mono text-[10px] text-[var(--xo-ink-muted)]">
+                  <kbd className="rounded border border-[var(--xo-border)] bg-[var(--xo-surface-subtle)] px-2 py-0.5 font-mono text-[10px] text-[var(--xo-ink-muted)]">
                     CTRL + WIN
                   </kbd>
                 </div>
 
-                <p className="mt-4 text-[15px] leading-relaxed">
-                  <span className="text-[var(--xo-ink-muted)] line-through decoration-[var(--xo-ink-muted)]/55">
-                    um let’s meet at 3, actually 4:30
-                  </span>{' '}
-                  <span className="font-medium text-[var(--xo-ink)]">
-                    Let’s meet at 4:30 to finalise the colour palette.
-                  </span>
-                </p>
+                <div className="mt-4 space-y-3">
+                  <div className="rounded-xl border border-[var(--xo-border-subtle)] bg-[var(--xo-surface-subtle)]/75 px-3.5 py-2.5">
+                    <span className="block font-mono text-[10px] uppercase tracking-wider text-[var(--xo-ink-muted)]">
+                      Raw dictation
+                    </span>
+                    <p className="mt-1 text-sm text-[var(--xo-ink-muted)] line-through decoration-[var(--xo-ink-muted)]/50">
+                      um let’s meet at 3, actually 4:30, uh, to finalise the colour palette
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl border border-[var(--xo-accent)]/25 bg-[var(--xo-accent-soft)]/45 px-3.5 py-3">
+                    <span className="block font-mono text-[10px] uppercase tracking-wider text-[var(--xo-accent)]">
+                      Pasted prose
+                    </span>
+                    <p className="mt-1 text-[15px] font-medium leading-relaxed text-[var(--xo-ink)]">
+                      Let’s meet at 4:30 to finalise the colour palette.
+                    </p>
+                  </div>
+                </div>
 
                 {/* Non-focus-stealing Floating Pill HUD representation */}
-                <div className="mt-5 flex justify-center">
+                <div className="mt-5 flex flex-col items-center gap-2">
                   <div
                     aria-label="XoProse floating pill HUD preview"
-                    className="inline-flex items-center gap-4 rounded-full border border-white/10 bg-[#111417] px-2.5 py-2 shadow-lg"
+                    className="inline-flex items-center gap-4 rounded-full border border-white/10 bg-[#111417] px-2.5 py-2 shadow-[0_10px_28px_rgba(17,20,23,0.28)]"
                   >
                     <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-zinc-400">
                       <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -225,34 +273,11 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
                       <Check className="h-3.5 w-3.5 stroke-[2.5]" aria-hidden="true" />
                     </span>
                   </div>
+                  <span className="font-mono text-[10px] text-[var(--xo-ink-muted)]">
+                    Non-focus-stealing floating HUD
+                  </span>
                 </div>
               </div>
-            </div>
-
-            {/* Hero Footer Capability Pills */}
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--xo-border-subtle)] pt-5">
-              <div className="flex flex-wrap items-center gap-2">
-                {[
-                  'Offline Whisper + BYOK',
-                  'Zero Telemetry · Local SQLite',
-                  'LAN Phone Remote Mic',
-                ].map((pill) => (
-                  <span
-                    key={pill}
-                    className="rounded-full border border-[var(--xo-border)] bg-[var(--xo-canvas)]/90 px-3 py-1 text-xs font-medium text-[var(--xo-ink-secondary)]"
-                  >
-                    {pill}
-                  </span>
-                ))}
-              </div>
-
-              <span className="inline-flex items-center gap-1.5 text-xs text-[var(--xo-ink-muted)]">
-                <Keyboard className="h-3.5 w-3.5 text-[var(--xo-accent)]" aria-hidden="true" />
-                Default Hotkey:{' '}
-                <kbd className="rounded border border-[var(--xo-border)] bg-[var(--xo-canvas)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--xo-ink)]">
-                  Ctrl + Win
-                </kbd>
-              </span>
             </div>
           </div>
         </motion.section>
@@ -266,7 +291,7 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
             </h2>
             <p className="xo-body mt-3">
               Spoken fillers, hesitations, and mid-sentence self-corrections are stripped locally before
-              text is pasted into your active app—preserving British English spelling or natural Urdu
+              text is pasted into your active app, preserving British English spelling or natural Urdu
               script without cloud lock-in.
             </p>
           </div>
@@ -410,11 +435,31 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
           id="quickstart"
           className="xo-hairline-card mt-16 rounded-2xl border border-[var(--xo-border)] bg-[var(--xo-surface)] p-6 sm:p-8"
         >
-          <div className="flex items-center gap-2.5">
-            <Terminal className="h-5 w-5 text-[var(--xo-accent)]" aria-hidden="true" />
-            <h2 className="xo-section-h2">
-              Run Locally on Windows
-            </h2>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <Terminal className="h-5 w-5 text-[var(--xo-accent)]" aria-hidden="true" />
+              <h2 className="xo-section-h2">
+                Run Locally on Windows
+              </h2>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleCopyInstall}
+              className="xo-pressable inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--xo-border)] bg-[var(--xo-canvas)] px-3 py-1.5 text-xs font-medium text-[var(--xo-ink-secondary)] transition-colors hover:bg-[var(--xo-surface-subtle)] hover:text-[var(--xo-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--xo-accent)]"
+            >
+              {copiedCmd ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-[var(--xo-accent)]" aria-hidden="true" />
+                  <span>Copied</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Copy command</span>
+                </>
+              )}
+            </button>
           </div>
           <p className="xo-body mt-2">
             The desktop engine runs locally on port <code className="xo-tabular font-mono text-xs">8765</code> and
@@ -422,10 +467,36 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
           </p>
 
           <pre className="mt-4 overflow-x-auto rounded-xl border border-[var(--xo-border-subtle)] bg-[var(--xo-canvas)] p-4 font-mono text-xs leading-relaxed text-[var(--xo-ink)]">
-{`git clone https://github.com/zohaib-qureshi/xoprose.git
-cd xoprose
-powershell -ExecutionPolicy Bypass -File .\\setup_windows.ps1 -Launch`}
+            {INSTALL_CMD}
           </pre>
+        </section>
+
+        {/* Bottom Conversion Band */}
+        <section className="mt-14 flex flex-col items-start justify-between gap-6 rounded-2xl border border-[var(--xo-border)] bg-[var(--xo-surface-subtle)]/75 p-6 sm:flex-row sm:items-center sm:p-8">
+          <div>
+            <h2 className="xo-h3">Ready to dictate without the cloud?</h2>
+            <p className="mt-1 text-sm text-[var(--xo-ink-secondary)]">
+              Free, Apache-2.0 open source, and built for Windows 10 &amp; 11.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="xo-pressable inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[var(--xo-accent)] px-5 py-3 text-sm font-semibold text-white shadow-[0_2px_10px_rgba(19,93,88,0.22)] transition-all hover:bg-[var(--xo-accent-bright)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--xo-accent)] dark:text-[#0d0f11]"
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              <span>Download for Windows</span>
+            </a>
+            <button
+              type="button"
+              onClick={onOpenMobile}
+              className="xo-pressable inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[var(--xo-border)] bg-[var(--xo-surface)] px-4 py-3 text-sm font-medium text-[var(--xo-ink)] transition-colors hover:bg-[var(--xo-surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--xo-accent)]"
+            >
+              <span>Try Web Mic</span>
+            </button>
+          </div>
         </section>
       </main>
 
