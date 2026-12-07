@@ -1,22 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, Link2, Mail, Share2 } from 'lucide-react';
 
-interface ShareChannelOptions {
+interface ShareButtonProps {
   title?: string;
   text?: string;
-  tweetText?: string;
-}
-
-interface ShareBarProps extends ShareChannelOptions {
-  variant?: 'compact' | 'prominent';
-  className?: string;
-}
-
-interface ShareMenuButtonProps extends ShareChannelOptions {
-  label?: string;
-  size?: 'sm' | 'md';
-  align?: 'left' | 'right';
   ariaLabel?: string;
+  align?: 'left' | 'right';
+  size?: 'sm' | 'md' | 'lg';
   className?: string;
 }
 
@@ -24,8 +14,6 @@ const CANONICAL_SHARE_URL = 'https://xoprose.co.uk';
 const DEFAULT_SHARE_TITLE = 'XoProse - Free, open-source voice-to-text for Windows';
 const DEFAULT_SHARE_TEXT =
   'Thought you might like XoProse: free, open-source voice-to-text for Windows. Runs offline with Whisper or with your own API key, no subscription.';
-const DEFAULT_TWEET_TEXT =
-  'XoProse: free, open-source voice-to-text for Windows. Offline Whisper + optional BYOK, no subscription.';
 
 function getShareUrl(): string {
   if (typeof window === 'undefined') return CANONICAL_SHARE_URL;
@@ -41,32 +29,7 @@ function getShareUrl(): string {
   return window.location.origin;
 }
 
-function buildShareLinks({ title, text, tweetText }: ShareChannelOptions) {
-  const shareUrl = getShareUrl();
-  const resolvedTitle = title ?? DEFAULT_SHARE_TITLE;
-  const resolvedText = text ?? DEFAULT_SHARE_TEXT;
-  const resolvedTweet = tweetText ?? DEFAULT_TWEET_TEXT;
-
-  const encodedUrl = encodeURIComponent(shareUrl);
-  const encodedTextWithUrl = encodeURIComponent(`${resolvedText} ${shareUrl}`);
-  const encodedTweetText = encodeURIComponent(resolvedTweet);
-  const encodedSubject = encodeURIComponent(resolvedTitle);
-  const encodedBody = encodeURIComponent(
-    `${resolvedText}\n\nDownload free on GitHub or try it in your browser:\n${shareUrl}`,
-  );
-
-  return {
-    shareUrl,
-    resolvedTitle,
-    resolvedText,
-    whatsappHref: `https://wa.me/?text=${encodedTextWithUrl}`,
-    emailHref: `mailto:?subject=${encodedSubject}&body=${encodedBody}`,
-    xHref: `https://twitter.com/intent/tweet?text=${encodedTweetText}&url=${encodedUrl}`,
-    linkedInHref: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
-  };
-}
-
-function WhatsAppIcon({ className = 'h-4 w-4' }: { className?: string }) {
+function WhatsAppIcon({ className = 'h-3.5 w-3.5' }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -84,295 +47,36 @@ function WhatsAppIcon({ className = 'h-4 w-4' }: { className?: string }) {
   );
 }
 
-function XBrandIcon({ className = 'h-3.5 w-3.5' }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M4 4l11.733 16h4.267l-11.733 -16z" />
-      <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
-    </svg>
-  );
-}
-
-function LinkedInIcon({ className = 'h-4 w-4' }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-      <rect width="4" height="12" x="2" y="9" />
-      <circle cx="4" cy="4" r="2" />
-    </svg>
-  );
-}
-
-export function ShareBar({
-  variant = 'prominent',
-  className = '',
-  title,
-  text,
-  tweetText,
-}: ShareBarProps) {
-  const [copiedLink, setCopiedLink] = useState(false);
-
-  const {
-    shareUrl,
-    resolvedTitle,
-    resolvedText,
-    whatsappHref,
-    emailHref,
-    xHref,
-    linkedInHref,
-  } = buildShareLinks({ title, text, tweetText });
-
-  const supportsNativeShare =
-    typeof navigator !== 'undefined' && typeof navigator.share === 'function';
-
-  async function handleCopyLink() {
-    try {
-      await navigator.clipboard.writeText(shareUrl);
-      setCopiedLink(true);
-      window.setTimeout(() => setCopiedLink(false), 2200);
-    } catch {
-      setCopiedLink(false);
-    }
-  }
-
-  async function handleNativeShare() {
-    if (!supportsNativeShare) return;
-    try {
-      await navigator.share({
-        title: resolvedTitle,
-        text: resolvedText,
-        url: shareUrl,
-      });
-    } catch {
-      // User cancelled native share sheet; no action needed.
-    }
-  }
-
-  if (variant === 'compact') {
-    const iconBtnClass =
-      'xo-pressable inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--xo-border)] bg-[var(--xo-surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--xo-ink-secondary)] transition-colors hover:border-[var(--xo-accent)]/40 hover:bg-[var(--xo-surface-subtle)] hover:text-[var(--xo-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--xo-accent)]';
-
-    return (
-      <div className={`flex flex-wrap items-center gap-2 ${className}`}>
-        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--xo-ink-muted)]">
-          <Share2 className="h-3.5 w-3.5 text-[var(--xo-accent)]" aria-hidden="true" />
-          <span>Share:</span>
-        </span>
-
-        <a
-          href={whatsappHref}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Share XoProse on WhatsApp"
-          className={iconBtnClass}
-        >
-          <WhatsAppIcon className="h-3.5 w-3.5 text-[var(--xo-accent)]" />
-          <span>WhatsApp</span>
-        </a>
-
-        <a
-          href={emailHref}
-          aria-label="Share XoProse via Email"
-          className={iconBtnClass}
-        >
-          <Mail className="h-3.5 w-3.5 text-[var(--xo-accent)]" aria-hidden="true" />
-          <span>Email</span>
-        </a>
-
-        <a
-          href={xHref}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Share XoProse on X"
-          className={iconBtnClass}
-        >
-          <XBrandIcon className="h-3 w-3" />
-          <span className="sr-only sm:not-sr-only">X</span>
-        </a>
-
-        <a
-          href={linkedInHref}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Share XoProse on LinkedIn"
-          className={iconBtnClass}
-        >
-          <LinkedInIcon className="h-3.5 w-3.5" />
-          <span className="sr-only sm:not-sr-only">LinkedIn</span>
-        </a>
-
-        <button
-          type="button"
-          onClick={handleCopyLink}
-          aria-label="Copy XoProse link"
-          className={iconBtnClass}
-        >
-          {copiedLink ? (
-            <>
-              <Check className="h-3.5 w-3.5 text-[var(--xo-accent)]" aria-hidden="true" />
-              <span className="text-[var(--xo-accent)]">Copied</span>
-            </>
-          ) : (
-            <>
-              <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Copy link</span>
-            </>
-          )}
-        </button>
-
-        {supportsNativeShare && (
-          <button
-            type="button"
-            onClick={handleNativeShare}
-            aria-label="Share XoProse using device share menu"
-            className={iconBtnClass}
-          >
-            <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>More</span>
-          </button>
-        )}
-      </div>
-    );
-  }
-
-  const cardBtnClass =
-    'xo-pressable inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[var(--xo-border)] bg-[var(--xo-canvas)] px-4 py-2.5 text-sm font-medium text-[var(--xo-ink)] transition-colors hover:border-[var(--xo-accent)]/45 hover:bg-[var(--xo-surface-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--xo-accent)]';
-
-  return (
-    <div className={`flex flex-wrap items-center gap-2.5 ${className}`}>
-      <a
-        href={whatsappHref}
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Share XoProse on WhatsApp"
-        className="xo-pressable inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[var(--xo-accent)]/35 bg-[var(--xo-accent-soft)]/70 px-4 py-2.5 text-sm font-semibold text-[var(--xo-accent)] transition-colors hover:bg-[var(--xo-accent-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--xo-accent)]"
-      >
-        <WhatsAppIcon className="h-4 w-4" />
-        <span>WhatsApp</span>
-      </a>
-
-      <a
-        href={emailHref}
-        aria-label="Share XoProse via Email"
-        className={cardBtnClass}
-      >
-        <Mail className="h-4 w-4 text-[var(--xo-accent)]" aria-hidden="true" />
-        <span>Email</span>
-      </a>
-
-      <a
-        href={xHref}
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Share XoProse on X"
-        className={cardBtnClass}
-      >
-        <XBrandIcon className="h-3.5 w-3.5 text-[var(--xo-ink-secondary)]" />
-        <span>Post on X</span>
-      </a>
-
-      <a
-        href={linkedInHref}
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Share XoProse on LinkedIn"
-        className={cardBtnClass}
-      >
-        <LinkedInIcon className="h-4 w-4 text-[var(--xo-ink-secondary)]" />
-        <span>LinkedIn</span>
-      </a>
-
-      <button
-        type="button"
-        onClick={handleCopyLink}
-        aria-label="Copy XoProse link"
-        className={cardBtnClass}
-      >
-        {copiedLink ? (
-          <>
-            <Check className="h-4 w-4 text-[var(--xo-accent)]" aria-hidden="true" />
-            <span className="text-[var(--xo-accent)]">Link copied</span>
-          </>
-        ) : (
-          <>
-            <Link2 className="h-4 w-4 text-[var(--xo-ink-secondary)]" aria-hidden="true" />
-            <span>Copy link</span>
-          </>
-        )}
-      </button>
-
-      {supportsNativeShare && (
-        <button
-          type="button"
-          onClick={handleNativeShare}
-          aria-label="Share XoProse using device share menu"
-          className={cardBtnClass}
-        >
-          <Share2 className="h-4 w-4 text-[var(--xo-ink-secondary)]" aria-hidden="true" />
-          <span>More apps</span>
-        </button>
-      )}
-    </div>
-  );
-}
-
-export function ShareMenuButton({
-  label = 'Share',
-  size = 'sm',
-  align = 'right',
+export function ShareButton({
+  title = DEFAULT_SHARE_TITLE,
+  text = DEFAULT_SHARE_TEXT,
   ariaLabel = 'Share XoProse',
+  align = 'right',
+  size = 'sm',
   className = '',
-  title,
-  text,
-  tweetText,
-}: ShareMenuButtonProps) {
-  const [open, setOpen] = useState(false);
+}: ShareButtonProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const {
-    shareUrl,
-    resolvedTitle,
-    resolvedText,
-    whatsappHref,
-    emailHref,
-    xHref,
-    linkedInHref,
-  } = buildShareLinks({ title, text, tweetText });
-
-  const supportsNativeShare =
-    typeof navigator !== 'undefined' && typeof navigator.share === 'function';
+  const shareUrl = getShareUrl();
+  const whatsappHref = `https://wa.me/?text=${encodeURIComponent(`${text} ${shareUrl}`)}`;
+  const emailHref = `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(
+    `${text}\n\n${shareUrl}`,
+  )}`;
 
   useEffect(() => {
-    if (!open) return;
+    if (!menuOpen) return;
 
     function handlePointerDown(event: PointerEvent) {
       if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
-        setOpen(false);
+        setMenuOpen(false);
       }
     }
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
-        setOpen(false);
+        setMenuOpen(false);
       }
     }
 
@@ -382,7 +86,25 @@ export function ShareMenuButton({
       document.removeEventListener('pointerdown', handlePointerDown);
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [open]);
+  }, [menuOpen]);
+
+  async function handleShareClick() {
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({
+          title,
+          text,
+          url: shareUrl,
+        });
+        return;
+      } catch (err) {
+        if (err instanceof DOMException && err.name === 'AbortError') {
+          return;
+        }
+      }
+    }
+    setMenuOpen((prev) => !prev);
+  }
 
   async function handleCopyLink() {
     try {
@@ -390,54 +112,43 @@ export function ShareMenuButton({
       setCopiedLink(true);
       window.setTimeout(() => {
         setCopiedLink(false);
-        setOpen(false);
-      }, 1400);
+        setMenuOpen(false);
+      }, 1300);
     } catch {
       setCopiedLink(false);
     }
   }
 
-  async function handleNativeShare() {
-    if (!supportsNativeShare) return;
-    try {
-      await navigator.share({
-        title: resolvedTitle,
-        text: resolvedText,
-        url: shareUrl,
-      });
-      setOpen(false);
-    } catch {
-      // User cancelled native share sheet; keep menu state clean.
-    }
-  }
+  const sizeClass =
+    size === 'lg'
+      ? 'h-12 w-12 rounded-xl'
+      : size === 'md'
+        ? 'h-[44px] w-[44px] rounded-xl'
+        : 'h-8 w-8 rounded-lg';
 
-  const triggerClass =
-    size === 'md'
-      ? 'xo-pressable inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[var(--xo-border)] bg-[var(--xo-surface)] px-4 py-3 text-sm font-medium text-[var(--xo-ink)] transition-colors hover:bg-[var(--xo-surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--xo-accent)]'
-      : 'xo-pressable inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--xo-border)] bg-[var(--xo-surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--xo-ink-secondary)] transition-colors hover:border-[var(--xo-accent)]/40 hover:bg-[var(--xo-surface-subtle)] hover:text-[var(--xo-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--xo-accent)]';
+  const iconClass = size === 'sm' ? 'h-4 w-4' : 'h-[18px] w-[18px]';
 
   const menuItemClass =
     'flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs font-medium text-[var(--xo-ink)] transition-colors hover:bg-[var(--xo-surface-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--xo-accent)]';
 
   return (
-    <div ref={containerRef} className={`relative inline-block ${className}`}>
+    <div ref={containerRef} className={`relative inline-flex ${className}`}>
       <button
         type="button"
-        onClick={() => setOpen((prev) => !prev)}
+        onClick={handleShareClick}
         aria-label={ariaLabel}
-        aria-expanded={open}
-        aria-haspopup="menu"
-        className={triggerClass}
+        title={ariaLabel}
+        aria-expanded={menuOpen}
+        className={`xo-pressable inline-flex cursor-pointer items-center justify-center border border-[var(--xo-border)] bg-[var(--xo-surface)] text-[var(--xo-ink-secondary)] transition-colors hover:border-[var(--xo-accent)]/45 hover:bg-[var(--xo-surface-subtle)] hover:text-[var(--xo-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--xo-accent)] ${sizeClass}`}
       >
-        <Share2 className="h-3.5 w-3.5 text-[var(--xo-accent)]" aria-hidden="true" />
-        <span>{label}</span>
+        <Share2 className={iconClass} aria-hidden="true" />
       </button>
 
-      {open && (
+      {menuOpen && (
         <div
           role="menu"
           aria-label="Share options"
-          className={`absolute z-40 mt-2 w-48 rounded-xl border border-[var(--xo-border)] bg-[var(--xo-surface)] p-1.5 shadow-[var(--xo-shadow-sheet)] ${
+          className={`absolute top-full z-40 mt-2 w-44 rounded-xl border border-[var(--xo-border)] bg-[var(--xo-surface)] p-1.5 shadow-[var(--xo-shadow-sheet)] ${
             align === 'right' ? 'right-0' : 'left-0'
           }`}
         >
@@ -446,7 +157,7 @@ export function ShareMenuButton({
             href={whatsappHref}
             target="_blank"
             rel="noreferrer"
-            onClick={() => setOpen(false)}
+            onClick={() => setMenuOpen(false)}
             className={menuItemClass}
           >
             <WhatsAppIcon className="h-3.5 w-3.5 text-[var(--xo-accent)]" />
@@ -456,35 +167,11 @@ export function ShareMenuButton({
           <a
             role="menuitem"
             href={emailHref}
-            onClick={() => setOpen(false)}
+            onClick={() => setMenuOpen(false)}
             className={menuItemClass}
           >
             <Mail className="h-3.5 w-3.5 text-[var(--xo-accent)]" aria-hidden="true" />
             <span>Email</span>
-          </a>
-
-          <a
-            role="menuitem"
-            href={xHref}
-            target="_blank"
-            rel="noreferrer"
-            onClick={() => setOpen(false)}
-            className={menuItemClass}
-          >
-            <XBrandIcon className="h-3.5 w-3.5 text-[var(--xo-ink-secondary)]" />
-            <span>Post on X</span>
-          </a>
-
-          <a
-            role="menuitem"
-            href={linkedInHref}
-            target="_blank"
-            rel="noreferrer"
-            onClick={() => setOpen(false)}
-            className={menuItemClass}
-          >
-            <LinkedInIcon className="h-3.5 w-3.5 text-[var(--xo-ink-secondary)]" />
-            <span>LinkedIn</span>
           </a>
 
           <div className="my-1 border-t border-[var(--xo-border-subtle)]" />
@@ -507,18 +194,6 @@ export function ShareMenuButton({
               </>
             )}
           </button>
-
-          {supportsNativeShare && (
-            <button
-              type="button"
-              role="menuitem"
-              onClick={handleNativeShare}
-              className={menuItemClass}
-            >
-              <Share2 className="h-3.5 w-3.5 text-[var(--xo-ink-secondary)]" aria-hidden="true" />
-              <span>More apps</span>
-            </button>
-          )}
         </div>
       )}
     </div>
