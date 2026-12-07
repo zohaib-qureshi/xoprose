@@ -19,6 +19,7 @@ import {
   X,
 } from 'lucide-react';
 import { XoProseLogo3D } from '../components/brand/XoProseLogo3D';
+import { ShareBar, ShareMenuButton } from '../components/ShareBar';
 
 interface LandingPageProps {
   isDark: boolean;
@@ -79,6 +80,9 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
             <a href="#quickstart" className="cursor-pointer transition-colors hover:text-[var(--xo-ink)]">
               Quick Start
             </a>
+            <a href="#share" className="cursor-pointer transition-colors hover:text-[var(--xo-ink)]">
+              Share
+            </a>
             <a
               href={GITHUB_URL}
               target="_blank"
@@ -91,6 +95,12 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
           </nav>
 
           <div className="flex items-center gap-2.5">
+            <ShareMenuButton
+              label="Share"
+              align="right"
+              ariaLabel="Share XoProse"
+            />
+
             <button
               type="button"
               onClick={onOpenMobile}
@@ -194,6 +204,8 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
                   </dd>
                 </div>
               </dl>
+
+              <ShareBar variant="compact" className="mt-5" />
             </div>
 
             {/* Right Column: Prominent USP Showcase Card + Signature Floating Pill HUD */}
@@ -370,17 +382,27 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
               </div>
             </div>
 
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {CLEANUP_SAMPLE.notes.map((note) => (
-                <li
-                  key={note}
-                  className="inline-flex items-center gap-1 rounded-full border border-[var(--xo-border)] bg-[var(--xo-canvas)] px-2.5 py-1 text-[11px] text-[var(--xo-ink-secondary)]"
-                >
-                  <Check className="h-3 w-3 text-[var(--xo-accent)]" aria-hidden="true" />
-                  <span>{note}</span>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+              <ul className="flex flex-wrap gap-2">
+                {CLEANUP_SAMPLE.notes.map((note) => (
+                  <li
+                    key={note}
+                    className="inline-flex items-center gap-1 rounded-full border border-[var(--xo-border)] bg-[var(--xo-canvas)] px-2.5 py-1 text-[11px] text-[var(--xo-ink-secondary)]"
+                  >
+                    <Check className="h-3 w-3 text-[var(--xo-accent)]" aria-hidden="true" />
+                    <span>{note}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <ShareMenuButton
+                label="Share example"
+                align="right"
+                ariaLabel="Share this speech cleanup example"
+                text={`Speak naturally: "${CLEANUP_SAMPLE.raw}" -> XoProse turns it into: "${CLEANUP_SAMPLE.clean}" Free & open-source for Windows:`}
+                tweetText={`XoProse turns raw speech into clean writing offline on Windows. Free & open source:`}
+              />
+            </div>
           </div>
         </section>
 
@@ -498,6 +520,27 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
           </pre>
         </section>
 
+        {/* Share with Colleagues */}
+        <section
+          id="share"
+          aria-labelledby="share-heading"
+          className="xo-hairline-card mt-12 scroll-mt-24 rounded-2xl border border-[var(--xo-border)] bg-[var(--xo-surface)] p-6 sm:p-8"
+        >
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-[52ch]">
+              <h2 id="share-heading" className="xo-section-h2">
+                Share XoProse with a colleague
+              </h2>
+              <p className="xo-body mt-2">
+                Know someone who writes emails, specs, or notes all day? Send them the free
+                Windows download or Web Mic link in one click.
+              </p>
+            </div>
+
+            <ShareBar variant="prominent" className="lg:justify-end" />
+          </div>
+        </section>
+
         {/* Bottom Conversion Band */}
         <section className="mt-14 flex flex-col items-start justify-between gap-6 rounded-2xl border border-[var(--xo-border)] bg-[var(--xo-surface-subtle)]/75 p-6 sm:flex-row sm:items-center sm:p-8">
           <div>
@@ -531,6 +574,12 @@ export function LandingPage({ isDark, onToggleTheme, onOpenMobile }: LandingPage
         <div className="mx-auto flex max-w-[1140px] flex-wrap items-center justify-between gap-4 px-5 py-6 text-xs text-[var(--xo-ink-muted)] sm:px-8">
           <span>XoProse · Local-First Voice Engine · Apache-2.0</span>
           <div className="flex items-center gap-4">
+            <a
+              href="#share"
+              className="cursor-pointer transition-colors hover:text-[var(--xo-ink)]"
+            >
+              Share XoProse
+            </a>
             <button
               type="button"
               onClick={onOpenMobile}
